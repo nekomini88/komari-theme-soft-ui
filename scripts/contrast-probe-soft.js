@@ -56,6 +56,33 @@
     return +op.toFixed(3);
   };
 
+  const gradAvg = (bgImage) => {
+    if (!bgImage || !bgImage.startsWith("linear-gradient(") || bgImage.includes("radial-gradient")) {
+      return null;
+    }
+    const stops = bgImage.match(/rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}/g) || [];
+    if (stops.length < 2) return null;
+    const cols = stops.map((s) => toRGB(s)).filter((c) => Number.isFinite(c[0]));
+    if (cols.length < 2) return null;
+    const acc = [0, 0, 0, 0];
+    cols.forEach((c) => { acc[0] += c[0]; acc[1] += c[1]; acc[2] += c[2]; acc[3] += c[3]; });
+    const n = cols.length;
+    return [Math.round(acc[0] / n), Math.round(acc[1] / n), Math.round(acc[2] / n), +(acc[3] / n).toFixed(3)];
+  };
+
+  const layerBg = (el, prev) => {
+    const cs = getComputedStyle(el);
+    let bg = prev;
+    const base = toRGB(cs.backgroundColor);
+    if (base[3] > 0) bg = over(base, bg);
+    const avg = gradAvg(cs.backgroundImage);
+    if (avg) {
+      // Approximate a simple linear-gradient layer by its mean stop colour.
+      bg = over([avg[0], avg[1], avg[2], Math.min(1, avg[3])], bg);
+    }
+    return bg;
+  };
+
   const effBg = (el) => {
     const chain = [];
     let n = el;
@@ -67,8 +94,13 @@
     let bg = isDark ? [52, 39, 30, 1] : [239, 231, 218, 1];
     for (let i = chain.length - 1; i >= 0; i--) {
       if (chain[i] === document.documentElement) continue;
-      const c = toRGB(getComputedStyle(chain[i]).backgroundColor);
-      if (c[3] > 0) bg = over(c, bg);
+      bg = layerBg(chain[i], bg);
+    }
+    // Radix segmented control indicator is a sibling layer, not an ancestor.
+    if (el.closest && el.closest(".rt-SegmentedControlItemLabelActive")) {
+      const root = el.closest(".rt-SegmentedControlRoot");
+      const ind = root && root.querySelector(".rt-SegmentedControlIndicator");
+      if (ind) bg = layerBg(ind, bg);
     }
     return bg;
   };
@@ -107,6 +139,35 @@
     };
     samples.push(item);
     if (r < need - 0.02) fails.push(item);
+  });
+
+  // Placeholder text (inputs have no textContent so the leaf loop skips them).
+  document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+    if (!el.placeholder) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === "hidden" || cs.display === "none") return;
+    let ph;
+    try { ph = getComputedStyle(el, "::placeholder"); } catch { return; }
+    if (!ph || !ph.color) return;
+    const px = toRGB(ph.color);
+    if (!Number.isFinite(px[0])) return;
+    const op = opacityChain(el);
+    if (op < 0.05) return;
+    checked++;
+    const bg = effBg(el);
+    const fg = over([px[0], px[1], px[2], +(px[3] * op).toFixed(3)], bg);
+    const r = ratio(fg, bg);
+    const item = {
+      text: "placeholder: " + el.placeholder.slice(0, 20),
+      ratio: r,
+      need: 4.5,
+      size: Math.round(parseFloat(ph.fontSize || cs.fontSize)),
+      cls: "::placeholder",
+    };
+    samples.push(item);
+    if (r < 4.48) fails.push(item);
   });
 
   fails.sort((a, b) => a.ratio - b.ratio);

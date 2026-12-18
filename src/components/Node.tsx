@@ -287,7 +287,7 @@ const Node = React.memo(
             {basic.traffic_limit > 0 && (
               <div className="soft-node-data-quota">
                 <UsageBar
-                  label={`${(basic.traffic_limit_type ?? "sum").charAt(0).toUpperCase() + (basic.traffic_limit_type ?? "sum").slice(1)}(${formatBytes(basic.traffic_limit)})`}
+                  label={`${t(`admin.nodeEdit.trafficLimitType_${basic.traffic_limit_type ?? "sum"}`, { defaultValue: basic.traffic_limit_type ?? "sum" })}(${formatBytes(basic.traffic_limit)})`}
                   value={computeTrafficQuotaPercent(
                     liveData.network.totalUp,
                     liveData.network.totalDown,

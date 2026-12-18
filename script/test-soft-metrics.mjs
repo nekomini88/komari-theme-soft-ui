@@ -112,7 +112,24 @@ try {
   );
   assert.ok(freeMarkup.includes("V4") && freeMarkup.includes("V6"), "free node keeps V4/V6 badges");
   assert.ok(paidMarkup.includes("V4") && paidMarkup.includes("V6"), "paid node shows V4/V6 badges");
-  console.log("softMetrics tests: 6 groups passed");
+
+  // 7. Compact metadata: price + expiry inline, V4/V6 preserved, expiry warning classes, free node clean.
+  const far = Date.now() + 200 * 24 * 60 * 60 * 1000;
+  const compactPaid = renderToStaticMarkup(
+    React.createElement(PriceTags, { price: 10, currency: "$", billing_cycle: 365, tags: "", ip4: "203.0.113.1", ip6: "2001:db8::1", compact: true, expired_at: far }),
+  );
+  assert.ok(compactPaid.includes("km-price-tags-compact"), "compact wrapper class");
+  assert.ok(compactPaid.includes("$10/年") && compactPaid.includes("soft-node-meta"), "compact price text");
+  assert.ok(compactPaid.includes("V4") && compactPaid.includes("V6"), "compact keeps V4/V6 badges");
+  const compactSoon = renderToStaticMarkup(
+    React.createElement(PriceTags, { price: 10, currency: "$", billing_cycle: 365, tags: "", compact: true, expired_at: Date.now() + 5 * 24 * 60 * 60 * 1000 }),
+  );
+  assert.ok(compactSoon.includes("soft-node-expiry") && compactSoon.includes("is-danger"), "expiring soon keeps warning color");
+  const compactFree = renderToStaticMarkup(
+    React.createElement(PriceTags, { price: 0, tags: "", ip4: "203.0.113.1", ip6: "2001:db8::1", compact: true }),
+  );
+  assert.ok(compactFree.includes("V4") && compactFree.includes("V6") && !compactFree.includes("soft-node-meta"), "compact free node keeps IP badges without price meta");
+  console.log("softMetrics tests: 7 groups passed");
 } finally {
   await rm(dir, { recursive: true, force: true });
   await rm(uiDir, { recursive: true, force: true });

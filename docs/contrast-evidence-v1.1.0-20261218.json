@@ -2,44 +2,44 @@
   "desktop_home_light": {
     "mode": "sweep",
     "state": "light",
-    "checked": 141,
+    "checked": 142,
     "fails": 0,
     "worst": [],
     "lowest": [
       {
-        "text": "当前时间",
-        "ratio": 5.25,
+        "text": "placeholder: 搜索节点名称、地区、系统...",
+        "ratio": 5.03,
         "need": 4.5,
-        "size": 11,
-        "cls": "soft-info-label"
+        "size": 15,
+        "cls": "::placeholder"
       },
       {
-        "text": "当前在线",
-        "ratio": 5.25,
+        "text": "在线",
+        "ratio": 5.76,
         "need": 4.5,
         "size": 11,
-        "cls": "soft-info-label"
+        "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
       },
       {
-        "text": "流量概览",
-        "ratio": 5.25,
+        "text": "在线",
+        "ratio": 5.76,
         "need": 4.5,
         "size": 11,
-        "cls": "soft-info-label"
+        "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
       },
       {
-        "text": "网络速率",
-        "ratio": 5.25,
+        "text": "在线",
+        "ratio": 5.76,
         "need": 4.5,
         "size": 11,
-        "cls": "soft-info-label"
+        "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
       },
       {
-        "text": "·",
-        "ratio": 5.25,
+        "text": "在线",
+        "ratio": 5.76,
         "need": 4.5,
-        "size": 12,
-        "cls": "soft-node-meta-sep"
+        "size": 11,
+        "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
       }
     ],
     "byClass": []
@@ -47,41 +47,41 @@
   "desktop_home_dark": {
     "mode": "sweep",
     "state": "dark",
-    "checked": 141,
+    "checked": 142,
     "fails": 0,
     "worst": [],
     "lowest": [
       {
         "text": "当前时间",
-        "ratio": 7.82,
+        "ratio": 6.61,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "当前在线",
-        "ratio": 7.82,
+        "ratio": 6.61,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "流量概览",
-        "ratio": 7.82,
+        "ratio": 6.61,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "网络速率",
-        "ratio": 7.82,
+        "ratio": 6.61,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "·",
-        "ratio": 7.82,
+        "ratio": 6.61,
         "need": 4.5,
         "size": 12,
         "cls": "soft-node-meta-sep"
@@ -92,37 +92,16 @@
   "desktop_table_light": {
     "mode": "sweep",
     "state": "light",
-    "checked": 105,
+    "checked": 106,
     "fails": 0,
     "worst": [],
     "lowest": [
       {
-        "text": "当前时间",
-        "ratio": 5.25,
+        "text": "placeholder: 搜索节点名称、地区、系统...",
+        "ratio": 5.03,
         "need": 4.5,
-        "size": 11,
-        "cls": "soft-info-label"
-      },
-      {
-        "text": "当前在线",
-        "ratio": 5.25,
-        "need": 4.5,
-        "size": 11,
-        "cls": "soft-info-label"
-      },
-      {
-        "text": "流量概览",
-        "ratio": 5.25,
-        "need": 4.5,
-        "size": 11,
-        "cls": "soft-info-label"
-      },
-      {
-        "text": "网络速率",
-        "ratio": 5.25,
-        "need": 4.5,
-        "size": 11,
-        "cls": "soft-info-label"
+        "size": 15,
+        "cls": "::placeholder"
       },
       {
         "text": "$10/年",
@@ -130,6 +109,27 @@
         "need": 4.5,
         "size": 11,
         "cls": "text-xs"
+      },
+      {
+        "text": "$28.99/年",
+        "ratio": 5.61,
+        "need": 4.5,
+        "size": 11,
+        "cls": "text-xs"
+      },
+      {
+        "text": "¥168/年",
+        "ratio": 5.61,
+        "need": 4.5,
+        "size": 11,
+        "cls": "text-xs"
+      },
+      {
+        "text": "在线",
+        "ratio": 5.76,
+        "need": 4.5,
+        "size": 11,
+        "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft"
       }
     ],
     "byClass": []
@@ -137,7 +137,7 @@
   "desktop_table_dark": {
     "mode": "sweep",
     "state": "dark",
-    "checked": 105,
+    "checked": 106,
     "fails": 0,
     "worst": [],
     "lowest": [
@@ -164,14 +164,14 @@
       },
       {
         "text": "当前时间",
-        "ratio": 7.82,
+        "ratio": 6.61,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "当前在线",
-        "ratio": 7.82,
+        "ratio": 6.61,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
@@ -187,36 +187,36 @@
     "worst": [],
     "lowest": [
       {
+        "text": "内核版本: 6.8.0-31-generic",
+        "ratio": 5.77,
+        "need": 4.5,
+        "size": 12,
+        "cls": "text-xs text-muted-foreground opacity-75"
+      },
+      {
+        "text": "de-rabisu",
+        "ratio": 5.93,
+        "need": 4.5,
+        "size": 14,
+        "cls": "truncate text-accent-10"
+      },
+      {
         "text": "实时",
-        "ratio": 5.08,
+        "ratio": 6.23,
         "need": 4.5,
         "size": 13,
         "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
         "text": "S",
-        "ratio": 5.08,
+        "ratio": 6.23,
         "need": 4.5,
         "size": 13,
         "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
         "text": "S",
-        "ratio": 5.08,
-        "need": 4.5,
-        "size": 13,
-        "cls": "rt-SegmentedControlItemLabelActive"
-      },
-      {
-        "text": "S",
-        "ratio": 5.08,
-        "need": 4.5,
-        "size": 13,
-        "cls": "rt-SegmentedControlItemLabelActive"
-      },
-      {
-        "text": "L",
-        "ratio": 5.08,
+        "ratio": 6.23,
         "need": 4.5,
         "size": 13,
         "cls": "rt-SegmentedControlItemLabelActive"
@@ -232,39 +232,39 @@
     "worst": [],
     "lowest": [
       {
-        "text": "内核版本: 6.8.0-31-generic",
-        "ratio": 9.19,
+        "text": "实时",
+        "ratio": 7.69,
         "need": 4.5,
-        "size": 12,
-        "cls": "text-xs text-muted-foreground opacity-75"
+        "size": 13,
+        "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
-        "text": "CPU",
-        "ratio": 10.13,
+        "text": "S",
+        "ratio": 7.69,
         "need": 4.5,
-        "size": 12,
-        "cls": "truncate"
+        "size": 13,
+        "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
-        "text": "Load",
-        "ratio": 10.13,
+        "text": "S",
+        "ratio": 7.69,
         "need": 4.5,
-        "size": 12,
-        "cls": "truncate"
+        "size": 13,
+        "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
-        "text": "RAM",
-        "ratio": 10.13,
+        "text": "S",
+        "ratio": 7.69,
         "need": 4.5,
-        "size": 12,
-        "cls": "truncate"
+        "size": 13,
+        "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
-        "text": "Swap",
-        "ratio": 10.13,
+        "text": "L",
+        "ratio": 7.69,
         "need": 4.5,
-        "size": 12,
-        "cls": "truncate"
+        "size": 13,
+        "cls": "rt-SegmentedControlItemLabelActive"
       }
     ],
     "byClass": []
@@ -278,21 +278,21 @@
     "lowest": [
       {
         "text": "回到主页",
-        "ratio": 4.98,
+        "ratio": 5.59,
         "need": 4.5,
         "size": 15,
         "cls": "rt-reset rt-BaseButton rt-r-size-2 rt-variant-so"
       },
       {
         "text": "404",
-        "ratio": 5.29,
+        "ratio": 5.93,
         "need": 3,
         "size": 99,
         "cls": "rt-Text rt-r-size-9 rt-r-weight-bold soft-404-co"
       },
       {
         "text": "真不巧，网页被小鞠吃掉了。",
-        "ratio": 12.35,
+        "ratio": 13.83,
         "need": 3,
         "size": 20,
         "cls": "rt-Text rt-r-size-4 soft-404-text"
@@ -309,21 +309,21 @@
     "lowest": [
       {
         "text": "回到主页",
-        "ratio": 4.82,
+        "ratio": 5.27,
         "need": 4.5,
         "size": 15,
         "cls": "rt-reset rt-BaseButton rt-r-size-2 rt-variant-so"
       },
       {
         "text": "404",
-        "ratio": 11.21,
+        "ratio": 9.47,
         "need": 3,
         "size": 99,
         "cls": "rt-Text rt-r-size-9 rt-r-weight-bold soft-404-co"
       },
       {
         "text": "真不巧，网页被小鞠吃掉了。",
-        "ratio": 15.78,
+        "ratio": 13.33,
         "need": 3,
         "size": 20,
         "cls": "rt-Text rt-r-size-4 soft-404-text"
@@ -334,44 +334,44 @@
   "mobile_home_light": {
     "mode": "sweep",
     "state": "light",
-    "checked": 141,
+    "checked": 142,
     "fails": 0,
     "worst": [],
     "lowest": [
       {
-        "text": "当前时间",
-        "ratio": 5.25,
+        "text": "placeholder: 搜索节点名称、地区、系统...",
+        "ratio": 5.03,
         "need": 4.5,
-        "size": 11,
-        "cls": "soft-info-label"
+        "size": 15,
+        "cls": "::placeholder"
       },
       {
-        "text": "当前在线",
-        "ratio": 5.25,
+        "text": "在线",
+        "ratio": 5.76,
         "need": 4.5,
         "size": 11,
-        "cls": "soft-info-label"
+        "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
       },
       {
-        "text": "流量概览",
-        "ratio": 5.25,
+        "text": "在线",
+        "ratio": 5.76,
         "need": 4.5,
         "size": 11,
-        "cls": "soft-info-label"
+        "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
       },
       {
-        "text": "网络速率",
-        "ratio": 5.25,
+        "text": "在线",
+        "ratio": 5.76,
         "need": 4.5,
         "size": 11,
-        "cls": "soft-info-label"
+        "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
       },
       {
-        "text": "·",
-        "ratio": 5.25,
+        "text": "在线",
+        "ratio": 5.76,
         "need": 4.5,
-        "size": 12,
-        "cls": "soft-node-meta-sep"
+        "size": 11,
+        "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
       }
     ],
     "byClass": []
@@ -384,36 +384,36 @@
     "worst": [],
     "lowest": [
       {
+        "text": "内核版本: 6.8.0-31-generic",
+        "ratio": 5.77,
+        "need": 4.5,
+        "size": 12,
+        "cls": "text-xs text-muted-foreground opacity-75"
+      },
+      {
         "text": "实时",
-        "ratio": 5.08,
+        "ratio": 6.23,
         "need": 4.5,
         "size": 13,
         "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
         "text": "S",
-        "ratio": 5.08,
+        "ratio": 6.23,
         "need": 4.5,
         "size": 13,
         "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
         "text": "S",
-        "ratio": 5.08,
+        "ratio": 6.23,
         "need": 4.5,
         "size": 13,
         "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
         "text": "S",
-        "ratio": 5.08,
-        "need": 4.5,
-        "size": 13,
-        "cls": "rt-SegmentedControlItemLabelActive"
-      },
-      {
-        "text": "L",
-        "ratio": 5.08,
+        "ratio": 6.23,
         "need": 4.5,
         "size": 13,
         "cls": "rt-SegmentedControlItemLabelActive"

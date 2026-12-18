@@ -80,7 +80,9 @@ const PriceTags = React.memo(({
           <span className="soft-node-meta" title={`${priceLabel} · ${expiryLabel}`}>
             <span>{priceLabel}</span>
             <span className="soft-node-meta-sep">·</span>
-            <span>{expiryLabel}</span>
+            <span className={diffDays <= 15 ? `soft-node-expiry ${diffDays <= 7 ? "is-danger" : "is-warn"}` : undefined}>
+              {expiryLabel}
+            </span>
           </span>
         )}
         <CustomTags tags={tags} />

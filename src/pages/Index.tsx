@@ -195,7 +195,12 @@ const Index = () => {
       >
         <div className="soft-info-pills">
           {statusCards.filter((card) => card.visible).map((card) => (
-            <div className={`soft-info-pill pill-${card.key}`} key={card.key}>
+            <div
+              className={`soft-info-pill pill-${card.key}`}
+              key={card.key}
+              title={`${card.title} ${card.value}`}
+              aria-label={`${card.title} ${card.value}`}
+            >
               <span className="soft-info-dot" aria-hidden="true" />
               <span className="soft-info-label">{card.title}</span>
               <span className="soft-info-value">{card.value}</span>
