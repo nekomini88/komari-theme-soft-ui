@@ -9,7 +9,7 @@ import { formatBytes } from "@/utils/unitHelper";
 import { computeTrafficQuotaUsed } from "@/utils/trafficQuota";
 import { aggregateSoftKpi } from "@/utils/softMetrics";
 
-export type RingTone = "orange" | "green" | "blue" | "purple";
+export type RingTone = "gold" | "mint" | "lavender" | "coral";
 
 function formatQuotaPercent(pct: number): string {
   const safe = Number.isFinite(pct) ? Math.max(0, pct) : 0;
@@ -133,7 +133,7 @@ export function SoftKpiRings({
   const cards = [
     {
       key: "cpu",
-      tone: "orange" as const,
+      tone: "gold" as const,
       icon: <Cpu size={18} />,
       title: "CPU",
       value: stats.cpu,
@@ -142,7 +142,7 @@ export function SoftKpiRings({
     },
     {
       key: "memory",
-      tone: "green" as const,
+      tone: "mint" as const,
       icon: <MemoryStick size={18} />,
       title: t("nodeCard.ram"),
       value: stats.memory,
@@ -151,7 +151,7 @@ export function SoftKpiRings({
     },
     {
       key: "disk",
-      tone: "purple" as const,
+      tone: "lavender" as const,
       icon: <HardDrive size={18} />,
       title: t("nodeCard.disk"),
       value: stats.disk,
@@ -160,7 +160,7 @@ export function SoftKpiRings({
     },
     {
       key: "traffic",
-      tone: "blue" as const,
+      tone: "coral" as const,
       icon: <Network size={18} />,
       title: t("nodeCard.totalTraffic"),
       value: stats.trafficPercent ?? 0,
@@ -220,21 +220,21 @@ export function SoftNodeGauges({
   return (
     <div className="soft-node-gauges">
       <div className="soft-node-gauge">
-        <RingGauge value={cpu} label={t("admin.nodeDetail.cpu")} tone="orange" size={84} loading={loading} />
-        <span className="soft-node-gauge-bar bar-orange" aria-hidden="true">
+        <RingGauge value={cpu} label={t("admin.nodeDetail.cpu")} tone="gold" size={84} loading={loading} />
+        <span className="soft-node-gauge-bar bar-gold" aria-hidden="true">
           <span style={{ width: `${loading ? 0 : clampPct(cpu)}%` }} />
         </span>
       </div>
       <div className="soft-node-gauge">
-        <RingGauge value={memory} label={t("nodeCard.ram")} tone="green" size={84} loading={loading} />
-        <span className="soft-node-gauge-bar bar-green" aria-hidden="true">
+        <RingGauge value={memory} label={t("nodeCard.ram")} tone="mint" size={84} loading={loading} />
+        <span className="soft-node-gauge-bar bar-mint" aria-hidden="true">
           <span style={{ width: `${loading ? 0 : clampPct(memory)}%` }} />
         </span>
         {!loading && memoryDetail && <span className="soft-node-gauge-sub">{memoryDetail}</span>}
       </div>
       <div className="soft-node-gauge">
-        <RingGauge value={disk} label={t("nodeCard.disk")} tone="purple" size={84} loading={loading} />
-        <span className="soft-node-gauge-bar bar-purple" aria-hidden="true">
+        <RingGauge value={disk} label={t("nodeCard.disk")} tone="lavender" size={84} loading={loading} />
+        <span className="soft-node-gauge-bar bar-lavender" aria-hidden="true">
           <span style={{ width: `${loading ? 0 : clampPct(disk)}%` }} />
         </span>
         {!loading && diskDetail && <span className="soft-node-gauge-sub">{diskDetail}</span>}
@@ -276,7 +276,7 @@ export function SoftDetailGauges({ uuid }: { uuid: string }) {
         <RingGauge
           value={rec?.cpu?.usage ?? 0}
           label="CPU"
-          tone="orange"
+          tone="gold"
           size={128}
           loading={loading || !rec}
         />
@@ -286,7 +286,7 @@ export function SoftDetailGauges({ uuid }: { uuid: string }) {
           value={memPct}
           label={t("nodeCard.ram")}
           sublabel={node && rec ? `${formatBytes(rec.ram.used)} / ${formatBytes(node.mem_total)}` : undefined}
-          tone="green"
+          tone="mint"
           size={128}
           loading={loading || !rec}
         />
@@ -296,7 +296,7 @@ export function SoftDetailGauges({ uuid }: { uuid: string }) {
           value={diskPct}
           label={t("nodeCard.disk")}
           sublabel={node && rec ? `${formatBytes(rec.disk.used)} / ${formatBytes(node.disk_total)}` : undefined}
-          tone="purple"
+          tone="lavender"
           size={128}
           loading={loading || !rec}
         />
@@ -307,7 +307,7 @@ export function SoftDetailGauges({ uuid }: { uuid: string }) {
           label={t("nodeCard.totalTraffic")}
           display={trafficPct === null ? formatBytes(trafficTotal) : formatQuotaPercent(trafficPct)}
           sublabel={trafficSub}
-          tone="blue"
+          tone="coral"
           size={128}
           loading={loading || !rec}
         />

@@ -1,60 +1,71 @@
-/* Soft UI / Claymorphism warm cream design tokens.
+/* Soft UI / Claymorphism warm cream design tokens — 晨光奶油配色 (v1.2.0).
    Standalone sheet imported before global.css so Tailwind v4 keeps :root vars. */
 :root {
   --sf-font: ui-rounded, "SF Pro Rounded", "SF Pro Display", "Nunito Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --sf-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Warm cream base — deeper #EFE7DA canvas + ivory #F6F1E7 highlight + #F7F1E6 cards */
   --sf-bg: #efe7da;
-  --sf-bg-deep: #e8ddcd;
+  --sf-ivory: #f6f1e7;
   --sf-card: #f7f1e6;
-  --sf-card-2: #fbf6ed;
+  --sf-card-2: #fbf6ee;
   --sf-card-inset: #ede2d2;
   --sf-ink: #2e241c;
   --sf-ink-2: #594a3e;
   --sf-muted: #6a5c50;
   --sf-placeholder: #6a5c50;
-  --sf-border: rgba(255, 255, 255, 0.0);
-  --sf-border-warm: rgba(210, 190, 165, 0.30);
   --sf-divider: rgba(151, 110, 72, 0.20);
   --sf-ring-track: #e2d5c3;
 
-  --sf-orange: #ef812f;
-  --sf-orange-soft: #f9b26a;
-  --sf-orange-ring: #ef812f;
-  --sf-orange-ring-soft: #f9b26a;
-  --sf-orange-ink: #9a450f;
-  --sf-orange-chip: #fbdcc0;
-  --sf-orange-button: linear-gradient(180deg, #b5531c 0%, #9e4517 100%);
-  --sf-orange-button-solid: #b5531c;
+  /* 晨光奶油四色 — ring + icon chip tones */
+  --sf-gold: #ffc65c;
+  --sf-gold-ring: #f5b544;
+  --sf-gold-ring-soft: #ffc65c;
+  --sf-gold-ink: #6b4200;
+  --sf-gold-chip: #fbe6b9;
 
-  --sf-green: #3ba65f;
-  --sf-green-soft: #86cfa0;
-  --sf-green-ring: #4fae74;
-  --sf-green-ring-soft: #8fd3a0;
-  --sf-green-ink: #1a6238;
-  --sf-green-chip: #d2eeda;
+  --sf-mint: #bfe3dc;
+  --sf-mint-ring: #6fbfae;
+  --sf-mint-ring-soft: #bfe3dc;
+  --sf-mint-ink: #1f5f54;
+  --sf-mint-chip: #cdebe4;
 
-  --sf-blue: #4c8cdf;
-  --sf-blue-soft: #8fbdf5;
-  --sf-blue-ring: #4c8cdf;
-  --sf-blue-ring-soft: #8fbdf5;
-  --sf-blue-ink: #255a9b;
-  --sf-blue-chip: #d9e8fc;
+  --sf-lavender: #b9b3d9;
+  --sf-lavender-ring: #9e94cc;
+  --sf-lavender-ring-soft: #b9b3d9;
+  --sf-lavender-ink: #4d437c;
+  --sf-lavender-chip: #e2ddf3;
 
-  --sf-purple: #9572c8;
-  --sf-purple-soft: #c4a8e4;
-  --sf-purple-ring: #9572c8;
-  --sf-purple-ring-soft: #c4a8e4;
-  --sf-purple-ink: #5f3d87;
-  --sf-purple-chip: #e8d9f7;
+  --sf-coral: #ff8a5b;
+  --sf-coral-ring: #ff8a5b;
+  --sf-coral-ring-soft: #ffb69e;
+  --sf-coral-ink: #933c22;
+  --sf-coral-chip: #ffd9c8;
 
-  --sf-yellow-chip: #f8e4bb;
-  --sf-yellow-ink: #7d5300;
+  /* Status green (online / healthy) — clear emerald, distinct from misty mint */
+  --sf-green: #2f9e57;
+  --sf-green-ink: #155a33;
+  --sf-green-chip: #c8ecd5;
 
-  --sf-radius-2xl: 28px;
-  --sf-radius-xl: 24px;
-  --sf-radius-lg: 20px;
-  --sf-radius-md: 16px;
-  --sf-radius-sm: 12px;
+  /* Action color — iOS blue #0A84FF for buttons / links only; stepped for WCAG AA */
+  --sf-action: #0a84ff;
+  --sf-action-ink: #0a5db8;
+  --sf-action-button: linear-gradient(180deg, #0a64c8 0%, #0851a6 100%);
+  --sf-action-button-solid: #0a64c8;
+  --sf-action-glow: rgba(10, 100, 200, 0.30);
+  --sf-deep-teal: #356e82;
+
+  /* Main sunrise gradient as a peach-pink-blue card edge + halo */
+  --sf-card-edge: linear-gradient(
+    135deg,
+    rgba(255, 198, 92, 0.62) 0%,
+    rgba(255, 138, 91, 0.36) 34%,
+    rgba(227, 207, 194, 0.24) 52%,
+    rgba(185, 179, 217, 0.48) 78%,
+    rgba(191, 227, 220, 0.40) 100%
+  );
+  --sf-card-edge-opacity: 0.86;
+  --sf-card-halo: 0 0 22px rgba(255, 166, 120, 0.10), 0 0 30px rgba(185, 179, 217, 0.10);
 
   --sf-shadow-out:
     18px 18px 36px rgba(146, 107, 66, 0.30),
@@ -81,16 +92,17 @@
     inset 0 -1px 0 rgba(255, 255, 255, 0.30);
 
   --sf-bg-glow:
-    radial-gradient(42% 46% at 90% 92%, rgba(240, 148, 90, 0.33) 0%, transparent 66%),
-    radial-gradient(38% 42% at 6% 8%, rgba(255, 235, 205, 0.75) 0%, transparent 62%),
-    radial-gradient(46% 40% at 54% 28%, rgba(255, 250, 242, 0.55) 0%, transparent 66%),
-    linear-gradient(135deg, #f2eadc 0%, #efe7da 55%, #f1e2d1 100%);
+    radial-gradient(42% 46% at 92% 92%, rgba(255, 138, 91, 0.26) 0%, transparent 66%),
+    radial-gradient(36% 42% at 6% 8%, rgba(255, 198, 92, 0.24) 0%, transparent 62%),
+    radial-gradient(40% 45% at 82% 14%, rgba(185, 179, 217, 0.20) 0%, transparent 64%),
+    radial-gradient(48% 46% at 46% 40%, rgba(246, 241, 231, 0.72) 0%, transparent 70%),
+    linear-gradient(135deg, #f2e8d9 0%, #efe7da 55%, #efdfd4 100%);
   --sf-scroll-thumb: rgba(151, 110, 72, 0.36);
 }
 
 .dark {
   --sf-bg: #1e1612;
-  --sf-bg-deep: #17100d;
+  --sf-ivory: #2a2019;
   --sf-card: #2b2019;
   --sf-card-2: #34271e;
   --sf-card-inset: #201711;
@@ -98,43 +110,54 @@
   --sf-ink-2: #d6c6b6;
   --sf-muted: #baa999;
   --sf-placeholder: #c3b3a4;
-  --sf-border: rgba(255, 255, 255, 0.0);
-  --sf-border-warm: rgba(255, 255, 255, 0.07);
   --sf-divider: rgba(255, 236, 214, 0.14);
   --sf-ring-track: #4e3d31;
 
-  --sf-orange: #ff9f61;
-  --sf-orange-soft: #ffc59b;
-  --sf-orange-ring: #ff9f61;
-  --sf-orange-ring-soft: #ffc59b;
-  --sf-orange-ink: #ffc093;
-  --sf-orange-chip: #4a2e1b;
-  --sf-orange-button: linear-gradient(180deg, #b8551d 0%, #a64a18 100%);
-  --sf-orange-button-solid: #b8551d;
+  --sf-gold: #ffc65c;
+  --sf-gold-ring: #f5b544;
+  --sf-gold-ring-soft: #ffd98a;
+  --sf-gold-ink: #ffe0a3;
+  --sf-gold-chip: #4a3517;
+
+  --sf-mint: #bfe3dc;
+  --sf-mint-ring: #7cc9b8;
+  --sf-mint-ring-soft: #bfe3dc;
+  --sf-mint-ink: #c5f2e7;
+  --sf-mint-chip: #1e3a35;
+
+  --sf-lavender: #b9b3d9;
+  --sf-lavender-ring: #b9b3d9;
+  --sf-lavender-ring-soft: #cfc9e8;
+  --sf-lavender-ink: #e3dcff;
+  --sf-lavender-chip: #332c4a;
+
+  --sf-coral: #ff8a5b;
+  --sf-coral-ring: #ff8a5b;
+  --sf-coral-ring-soft: #ffb69e;
+  --sf-coral-ink: #ffc7b3;
+  --sf-coral-chip: #4a2a1f;
 
   --sf-green: #7fd492;
-  --sf-green-soft: #aee8ba;
-  --sf-green-ring: #7fd492;
-  --sf-green-ring-soft: #a8e3b4;
   --sf-green-ink: #b3edc0;
   --sf-green-chip: #213b28;
 
-  --sf-blue: #7bb2fc;
-  --sf-blue-soft: #b3d3ff;
-  --sf-blue-ring: #7bb2fc;
-  --sf-blue-ring-soft: #b3d3ff;
-  --sf-blue-ink: #bcd8ff;
-  --sf-blue-chip: #1f3249;
+  --sf-action: #4aa5ff;
+  --sf-action-ink: #9ad0ff;
+  --sf-action-button: linear-gradient(180deg, #0a64c8 0%, #0851a6 100%);
+  --sf-action-button-solid: #0a64c8;
+  --sf-action-glow: rgba(10, 100, 200, 0.36);
+  --sf-deep-teal: #3e7c92;
 
-  --sf-purple: #c7a1e6;
-  --sf-purple-soft: #dfc7f4;
-  --sf-purple-ring: #c7a1e6;
-  --sf-purple-ring-soft: #dfc7f4;
-  --sf-purple-ink: #e4cdf7;
-  --sf-purple-chip: #372a46;
-
-  --sf-yellow-chip: #483821;
-  --sf-yellow-ink: #ffd58a;
+  --sf-card-edge: linear-gradient(
+    135deg,
+    rgba(255, 198, 92, 0.46) 0%,
+    rgba(255, 138, 91, 0.30) 34%,
+    rgba(227, 207, 194, 0.16) 52%,
+    rgba(185, 179, 217, 0.40) 78%,
+    rgba(191, 227, 220, 0.30) 100%
+  );
+  --sf-card-edge-opacity: 0.68;
+  --sf-card-halo: 0 0 22px rgba(255, 138, 91, 0.08), 0 0 30px rgba(185, 179, 217, 0.09);
 
   --sf-shadow-out:
     16px 16px 34px rgba(6, 4, 2, 0.68),
@@ -161,9 +184,10 @@
     inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 
   --sf-bg-glow:
-    radial-gradient(42% 46% at 90% 92%, rgba(203, 104, 47, 0.24) 0%, transparent 65%),
-    radial-gradient(40% 44% at 8% 8%, rgba(82, 52, 35, 0.44) 0%, transparent 62%),
-    radial-gradient(46% 42% at 52% 30%, rgba(66, 48, 34, 0.32) 0%, transparent 64%),
+    radial-gradient(42% 46% at 90% 92%, rgba(255, 138, 91, 0.18) 0%, transparent 65%),
+    radial-gradient(36% 42% at 8% 8%, rgba(255, 198, 92, 0.12) 0%, transparent 62%),
+    radial-gradient(40% 44% at 82% 14%, rgba(185, 179, 217, 0.16) 0%, transparent 64%),
+    radial-gradient(44% 42% at 48% 36%, rgba(246, 241, 231, 0.06) 0%, transparent 64%),
     linear-gradient(135deg, #201712 0%, #19120e 55%, #221812 100%);
   --sf-scroll-thumb: rgba(201, 178, 152, 0.30);
 }

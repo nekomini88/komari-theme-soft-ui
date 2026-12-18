@@ -1,8 +1,8 @@
 {
   "name": "Komari Soft UI",
   "short": "SoftUI",
-  "description": "暖奶油 Soft UI / 新拟态主题 for Komari Monitor · 强化双向浮雕柔影 + 大圆角 + 粗环渐变 CPU/内存/磁盘/流量仪表 + 暖棕高对比文字",
-  "version": "1.1.0",
+  "description": "暖奶油 Soft UI / 新拟态主题 for Komari Monitor · 晨光奶油四色环（金/薄荷/薰衣草/珊瑚）+ 蜜桃粉蓝渐变描边光晕 + 双向浮雕柔影 + iOS 蓝行动色按钮/链接",
+  "version": "1.2.0",
   "author": "Nekomini",
   "url": "https://github.com/nekomini88/komari-theme-soft-ui",
   "preview": "dist/assets/preview.webp",
