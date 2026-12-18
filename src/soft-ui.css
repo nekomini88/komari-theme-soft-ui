@@ -1017,7 +1017,7 @@ body {
 /* ------------------------------------------------------------------ */
 /* 404 + loading (Soft UI clay cards on warm cream canvas)             */
 /* ------------------------------------------------------------------ */
-body:has(.km-loading-card) {
+body:has(.km-loading-card.km-loading-page) {
   background-color: var(--sf-bg) !important;
   background-image: var(--sf-bg-glow) !important;
   background-attachment: fixed;
@@ -1085,7 +1085,7 @@ body:has(.km-loading-card) {
   font-weight: 700;
 }
 
-.km-loading-card {
+.km-loading-card.km-loading-page {
   width: min(340px, calc(100vw - 32px));
   margin: 0 auto !important;
   position: relative;
@@ -1097,7 +1097,7 @@ body:has(.km-loading-card) {
   box-shadow: var(--sf-shadow-out), var(--sf-highlight);
   color: var(--sf-ink);
 }
-.km-loading-card .text-lg {
+.km-loading-card.km-loading-page .text-lg {
   font-family: var(--sf-font);
   font-weight: 750;
   letter-spacing: -0.01em;

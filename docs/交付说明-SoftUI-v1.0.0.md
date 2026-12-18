@@ -10,8 +10,8 @@
 - 源码目录：`/root/komari-theme-soft-ui/`
 - 线上部署：`/data/apps/komari/data/theme/SoftUI/`；面板 `https://komari.nekomini520.com/`，active theme=`SoftUI`
 - 部署前数据库备份：`/data/apps/komari/data/komari.db.bak-before-softui-20261218-000927`
-- 主题包：`release/komari-theme-SoftUI-v1.0.0.zip`（3,520,443 B，sha256 `afbb85d31c3f626d58e2b31c017a93b32c87d01899adf740671fa7d6b1f97b9e`）
-- 截图包：`release/SoftUI-screenshots-20261218.zip`（6,012,436 B，sha256 `032d52d404c8206352c7cf787cce99833b0aae04be3eb1e73c9547d0c2cc6c89`）
+- 主题包：`release/komari-theme-SoftUI-v1.0.0.zip`（3,520,685 B，sha256 `b83ec8cf682edea87602df1f7044e967c27e1e3690d0a60c287cd43d97543e53`）
+- 截图包：`release/SoftUI-screenshots-20261218.zip`（6,005,366 B，sha256 `9d5ba22e44eda992ae73d58e3d690e2e6ffa80ea632177dba673ed8acf581070`）
 - 预览图：`dist/assets/preview.webp`（720×450，31,900 B，sha256 `8c08993ea01655a58e959755e6048e3328ead4cfbe59c503efb964fbd80248f1`）；根 `preview.png` 为 1440×900 真实截图（377,311 B，sha256 `9ffcd4c4fe16f8b0420370744f4748a5c05a6cd224fd409b7968cff927d0132e`）
 - 上传回执（zip 站 `hermes视频/`，服务端 sha/bytes 校验通过）：
   - 主题包：`https://zip.nekomini520.com/f/hermes%E8%A7%86%E9%A2%91/komari-theme-SoftUI-v1.0.0.zip`
@@ -56,7 +56,7 @@
 - 移动 390×844（DPR2）：`scrollWidth-clientWidth=0`；KPI 2 列（175px×2），顶栏紧凑显示 `NekoVPS 在线 6/6 登录`；6 张卡片宽 362px、18 小环 + 18 细条、`ringOverflow=false`；详情仪表 2×2（162px×2）无文字/环溢出。
 - 表格视图：切 `nodeViewMode=table` 后 6 行 `.km-node-table-row`、0 张 `.km-node-card`，7 列表头完整、无横向溢出；长节点名挂 `title`。
 - 404：主题路由 `/404` 命中 `.km-page-404`，文案「404 真不巧，网页被小鞠吃掉了。 回到主页」，浅/深均为中心软质卡与暖奶油光晕背景。
-- 加载：CDP 暂停 `*chunk-Index-*` 捕获 `loading-light.png`；`.km-loading-card` 340×136、位于 (550,270)、`position: relative; top: 270px; margin-top: 0`，文案「加载中...」；`scrollHeight=900 == innerHeight=900`，`body.scrollHeight=900`，`overflow: hidden`，无背景接缝与多余滚动条。
+- 加载：CDP 暂停 `*chunk-Index-*` 捕获 `loading-light.png`；页面级 Loading 类为 `km-loading-card km-loading-page`，尺寸 340×136、位于 (550,270)、`position: relative; top: 270px; margin-top: 0`，圆角 28px、文案「加载中...」；`scrollHeight=900 == innerHeight=900`，`body.scrollHeight=900`，`overflow: hidden`，无背景接缝与多余滚动条。局部 Suspense fallback（如暂停 `chunk-NodeTable-*` 的表格加载）无 `km-loading-page` 类：`backgroundImage=none`、`boxShadow=none`、`position: static`、`body.overflow=visible`，不会锁滚动或偏移 30vh。
 - RPC2 不可用态：测试注入拦截 WebSocket/fetch 的 `/api/rpc2` 请求（夹具），过宽限期后 4 张 KPI 均显示 `CPU — —` / `内存 — —` / `磁盘 — —` / `总流量 — —`（环值与 sublabel 均为 `—`），恢复后可正常显示数值；控制台/页面出现对应错误提示属测试夹具预期。
 
 ### 3.3 对比度扫描（WCAG AA：正文 4.5 / 大字 3.0）
@@ -85,10 +85,11 @@
   3. **GitHub tag/Release**：已补 `v1.0.0` tag 与 Release（附两个 ZIP）；交付说明不再提前声称未完成状态。
   4. 对比度证据：探针纳入仓库、保存最低通过比例与完整 sweep 结果，清理旧失败 JSON，README 同步 404 浅/深色结果。
   5. KPI 加载/不可用态：接入 `unavailable`（`live_data===null && !showCallout`），loading/不可用/无样本一律显示 `—`，不显示假 0；已用夹具验证。
-  6. 加载页接缝与滚动条：改相对定位 + `overflow: hidden`，实测 `scrollHeight == innerHeight`、无接缝。
+  6. 加载页接缝与滚动条：改相对定位 + `overflow: hidden`，实测 `scrollHeight == innerHeight`、无接缝；第二轮复核指出该样式会波及局部 Loading，已限定为 `.km-loading-card.km-loading-page`（页面级），局部 fallback 实测无卡片样式/无锁滚动。
   7. 无障碍/i18n：`RingGauge` 的 `aria-label` 纳入 sublabel；两个 section 的 `aria-label` 走 i18n（5 语言新增 `soft.resourceOverview` / `soft.nodeResourceUsage`）。
   8. `build-theme.sh`：旧脚本与当前 `preview.png` 根不符，已删除（不再保留失效打包入口）。
   9. 表格长节点名：`TableNodeName` 增加 `title={name}`。
+- 第二轮只读复核结论：**通过**（无 blocking/必修项）；唯一低优先级建议为局部 Loading 样式作用域，已按上述第 6 项修复并复测。
 
 ## 4. 未做 / 限制（逐条列明）
 - 后台 `/admin` managed 表单未实际登录逐项点选；`brandTitle` / `appearanceDefault` / `defaultViewMode` 通过临时切换默认值验证，其余 5 个官方透传键未单独改值验证；验证后已全部恢复。

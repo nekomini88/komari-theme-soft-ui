@@ -63,6 +63,7 @@ const Loading = ({ children, size, compact = false, variant, reveal, bare = fals
     };
   }, []);
   useRevealPending(!bare && (reveal ?? (!compact && (variant === undefined || variant === "page"))));
+  const isPageLoading = !compact && !bare && (reveal ?? (variant === undefined || variant === "page"));
   const diameter = compact ? 16 : Math.max(16, (size ?? 5) * 10);
 
   return (
@@ -75,7 +76,7 @@ const Loading = ({ children, size, compact = false, variant, reveal, bare = fals
     <span
       role="status"
       aria-live="polite"
-      className={`km-loading ${compact ? "inline-flex items-center gap-2 align-middle" : `flex flex-col items-center justify-center gap-2 py-4${bare ? "" : continued ? " km-loading-card km-loading-continue" : " km-loading-card"}`} ${className ?? ""}`}
+      className={`km-loading ${compact ? "inline-flex items-center gap-2 align-middle" : `flex flex-col items-center justify-center gap-2 py-4${bare ? "" : continued ? " km-loading-card km-loading-continue" : " km-loading-card"}${isPageLoading ? " km-loading-page" : ""}`} ${className ?? ""}`}
     >
       <span
         className="loader shrink-0"
