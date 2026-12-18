@@ -1,8 +1,8 @@
 {
   "name": "Komari Soft UI",
   "short": "SoftUI",
-  "description": "暖奶油 Soft UI / 新拟态主题 for Komari Monitor · 对齐样图的统一暖米棕壳 + 杏橙/鼠尾草/雾蓝/灰紫四分类色 + 柔和暖棕大模糊浮雕",
-  "version": "1.3.0",
+  "description": "暖奶油 Soft UI / 新拟态主题 for Komari Monitor · 统一配色定版：底 #EFE7DA / 卡片 #F7F1E6 / 晨光渐变 + 环形四色（金/薄荷/薰衣草/珊瑚）+ iOS 蓝行动色",
+  "version": "1.4.0",
   "author": "Nekomini",
   "url": "https://github.com/nekomini88/komari-theme-soft-ui",
   "preview": "dist/assets/preview.webp",
