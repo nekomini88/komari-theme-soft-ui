@@ -9,7 +9,7 @@ import { formatBytes } from "@/utils/unitHelper";
 import { computeTrafficQuotaUsed } from "@/utils/trafficQuota";
 import { aggregateSoftKpi } from "@/utils/softMetrics";
 
-export type RingTone = "gold" | "mint" | "lavender" | "coral";
+export type RingTone = "apricot" | "sage" | "sky" | "lavender";
 
 function formatQuotaPercent(pct: number): string {
   const safe = Number.isFinite(pct) ? Math.max(0, pct) : 0;
@@ -133,7 +133,7 @@ export function SoftKpiRings({
   const cards = [
     {
       key: "cpu",
-      tone: "gold" as const,
+      tone: "apricot" as const,
       icon: <Cpu size={18} />,
       title: "CPU",
       value: stats.cpu,
@@ -142,7 +142,7 @@ export function SoftKpiRings({
     },
     {
       key: "memory",
-      tone: "mint" as const,
+      tone: "sage" as const,
       icon: <MemoryStick size={18} />,
       title: t("nodeCard.ram"),
       value: stats.memory,
@@ -160,7 +160,7 @@ export function SoftKpiRings({
     },
     {
       key: "traffic",
-      tone: "coral" as const,
+      tone: "sky" as const,
       icon: <Network size={18} />,
       title: t("nodeCard.totalTraffic"),
       value: stats.trafficPercent ?? 0,
@@ -220,14 +220,14 @@ export function SoftNodeGauges({
   return (
     <div className="soft-node-gauges">
       <div className="soft-node-gauge">
-        <RingGauge value={cpu} label={t("admin.nodeDetail.cpu")} tone="gold" size={84} loading={loading} />
-        <span className="soft-node-gauge-bar bar-gold" aria-hidden="true">
+        <RingGauge value={cpu} label={t("admin.nodeDetail.cpu")} tone="apricot" size={84} loading={loading} />
+        <span className="soft-node-gauge-bar bar-apricot" aria-hidden="true">
           <span style={{ width: `${loading ? 0 : clampPct(cpu)}%` }} />
         </span>
       </div>
       <div className="soft-node-gauge">
-        <RingGauge value={memory} label={t("nodeCard.ram")} tone="mint" size={84} loading={loading} />
-        <span className="soft-node-gauge-bar bar-mint" aria-hidden="true">
+        <RingGauge value={memory} label={t("nodeCard.ram")} tone="sage" size={84} loading={loading} />
+        <span className="soft-node-gauge-bar bar-sage" aria-hidden="true">
           <span style={{ width: `${loading ? 0 : clampPct(memory)}%` }} />
         </span>
         {!loading && memoryDetail && <span className="soft-node-gauge-sub">{memoryDetail}</span>}
@@ -276,7 +276,7 @@ export function SoftDetailGauges({ uuid }: { uuid: string }) {
         <RingGauge
           value={rec?.cpu?.usage ?? 0}
           label="CPU"
-          tone="gold"
+          tone="apricot"
           size={128}
           loading={loading || !rec}
         />
@@ -286,7 +286,7 @@ export function SoftDetailGauges({ uuid }: { uuid: string }) {
           value={memPct}
           label={t("nodeCard.ram")}
           sublabel={node && rec ? `${formatBytes(rec.ram.used)} / ${formatBytes(node.mem_total)}` : undefined}
-          tone="mint"
+          tone="sage"
           size={128}
           loading={loading || !rec}
         />
@@ -307,7 +307,7 @@ export function SoftDetailGauges({ uuid }: { uuid: string }) {
           label={t("nodeCard.totalTraffic")}
           display={trafficPct === null ? formatBytes(trafficTotal) : formatQuotaPercent(trafficPct)}
           sublabel={trafficSub}
-          tone="coral"
+          tone="sky"
           size={128}
           loading={loading || !rec}
         />

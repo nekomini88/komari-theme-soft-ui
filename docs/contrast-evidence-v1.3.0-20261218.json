@@ -7,39 +7,39 @@
     "worst": [],
     "lowest": [
       {
-        "text": "placeholder: 搜索节点名称、地区、系统...",
-        "ratio": 5.03,
-        "need": 4.5,
-        "size": 15,
-        "cls": "::placeholder"
-      },
-      {
         "text": "当前时间",
-        "ratio": 5.88,
+        "ratio": 5.19,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "当前在线",
-        "ratio": 5.88,
+        "ratio": 5.19,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "流量概览",
-        "ratio": 5.88,
+        "ratio": 5.19,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "网络速率",
-        "ratio": 5.88,
+        "ratio": 5.19,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
+      },
+      {
+        "text": "·",
+        "ratio": 5.19,
+        "need": 4.5,
+        "size": 12,
+        "cls": "soft-node-meta-sep"
       }
     ],
     "byClass": []
@@ -53,35 +53,35 @@
     "lowest": [
       {
         "text": "当前时间",
-        "ratio": 6.61,
+        "ratio": 6.48,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "当前在线",
-        "ratio": 6.61,
+        "ratio": 6.48,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "流量概览",
-        "ratio": 6.61,
+        "ratio": 6.48,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "网络速率",
-        "ratio": 6.61,
+        "ratio": 6.48,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "·",
-        "ratio": 6.61,
+        "ratio": 6.48,
         "need": 4.5,
         "size": 12,
         "cls": "soft-node-meta-sep"
@@ -97,39 +97,39 @@
     "worst": [],
     "lowest": [
       {
-        "text": "placeholder: 搜索节点名称、地区、系统...",
-        "ratio": 5.03,
-        "need": 4.5,
-        "size": 15,
-        "cls": "::placeholder"
-      },
-      {
-        "text": "$10/年",
-        "ratio": 5.57,
-        "need": 4.5,
-        "size": 11,
-        "cls": "text-xs"
-      },
-      {
-        "text": "$28.99/年",
-        "ratio": 5.57,
-        "need": 4.5,
-        "size": 11,
-        "cls": "text-xs"
-      },
-      {
-        "text": "¥168/年",
-        "ratio": 5.57,
-        "need": 4.5,
-        "size": 11,
-        "cls": "text-xs"
-      },
-      {
         "text": "当前时间",
-        "ratio": 5.88,
+        "ratio": 5.19,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
+      },
+      {
+        "text": "当前在线",
+        "ratio": 5.19,
+        "need": 4.5,
+        "size": 11,
+        "cls": "soft-info-label"
+      },
+      {
+        "text": "流量概览",
+        "ratio": 5.19,
+        "need": 4.5,
+        "size": 11,
+        "cls": "soft-info-label"
+      },
+      {
+        "text": "网络速率",
+        "ratio": 5.19,
+        "need": 4.5,
+        "size": 11,
+        "cls": "soft-info-label"
+      },
+      {
+        "text": "在线",
+        "ratio": 5.3,
+        "need": 4.5,
+        "size": 11,
+        "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft"
       }
     ],
     "byClass": []
@@ -143,35 +143,35 @@
     "lowest": [
       {
         "text": "$10/年",
-        "ratio": 6.42,
+        "ratio": 6.37,
         "need": 4.5,
         "size": 11,
         "cls": "text-xs"
       },
       {
         "text": "$28.99/年",
-        "ratio": 6.42,
+        "ratio": 6.37,
         "need": 4.5,
         "size": 11,
         "cls": "text-xs"
       },
       {
         "text": "¥168/年",
-        "ratio": 6.42,
+        "ratio": 6.37,
         "need": 4.5,
         "size": 11,
         "cls": "text-xs"
       },
       {
         "text": "当前时间",
-        "ratio": 6.61,
+        "ratio": 6.48,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
       },
       {
         "text": "当前在线",
-        "ratio": 6.61,
+        "ratio": 6.48,
         "need": 4.5,
         "size": 11,
         "cls": "soft-info-label"
@@ -188,35 +188,35 @@
     "lowest": [
       {
         "text": "内核版本: 6.8.0-31-generic",
-        "ratio": 5.77,
+        "ratio": 5.38,
         "need": 4.5,
         "size": 12,
         "cls": "text-xs text-muted-foreground opacity-75"
       },
       {
-        "text": "de-rabisu",
-        "ratio": 5.86,
-        "need": 4.5,
-        "size": 14,
-        "cls": "truncate text-accent-10"
-      },
-      {
         "text": "未分组",
-        "ratio": 6.63,
+        "ratio": 5.55,
         "need": 4.5,
         "size": 12,
         "cls": "km-instance-server-group px-3 py-1 text-xs font-"
       },
       {
         "text": "2ff39bd0",
-        "ratio": 6.63,
+        "ratio": 5.55,
         "need": 4.5,
         "size": 12,
         "cls": "rt-Text rt-r-size-1 rt-r-tw-nowrap rt-r-ml-2 tex"
       },
       {
         "text": "CPU",
-        "ratio": 6.63,
+        "ratio": 5.55,
+        "need": 4.5,
+        "size": 12,
+        "cls": "text-base font-bold"
+      },
+      {
+        "text": "架构",
+        "ratio": 5.55,
         "need": 4.5,
         "size": 12,
         "cls": "text-base font-bold"
@@ -232,39 +232,39 @@
     "worst": [],
     "lowest": [
       {
-        "text": "Komari Monitor",
-        "ratio": 9.04,
+        "text": "实时",
+        "ratio": 8.23,
         "need": 4.5,
-        "size": 12,
-        "cls": "text-base font-bold whitespace-nowrap"
+        "size": 13,
+        "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
-        "text": "CPU",
-        "ratio": 9.04,
+        "text": "S",
+        "ratio": 8.23,
         "need": 4.5,
-        "size": 14,
-        "cls": "soft-ring-label"
+        "size": 13,
+        "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
-        "text": "内存",
-        "ratio": 9.04,
+        "text": "S",
+        "ratio": 8.23,
         "need": 4.5,
-        "size": 14,
-        "cls": "soft-ring-label"
+        "size": 13,
+        "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
-        "text": "382.5 MB / 961.7 MB",
-        "ratio": 9.04,
+        "text": "S",
+        "ratio": 8.23,
         "need": 4.5,
-        "size": 11,
-        "cls": "soft-ring-sublabel"
+        "size": 13,
+        "cls": "rt-SegmentedControlItemLabelActive"
       },
       {
-        "text": "磁盘",
-        "ratio": 9.04,
+        "text": "L",
+        "ratio": 8.23,
         "need": 4.5,
-        "size": 14,
-        "cls": "soft-ring-label"
+        "size": 13,
+        "cls": "rt-SegmentedControlItemLabelActive"
       }
     ],
     "byClass": []
@@ -277,22 +277,22 @@
     "worst": [],
     "lowest": [
       {
-        "text": "404",
-        "ratio": 6.58,
-        "need": 3,
-        "size": 99,
-        "cls": "rt-Text rt-r-size-9 rt-r-weight-bold soft-404-co"
-      },
-      {
         "text": "回到主页",
-        "ratio": 6.58,
+        "ratio": 5.2,
         "need": 4.5,
         "size": 15,
         "cls": "rt-reset rt-BaseButton rt-r-size-2 rt-variant-so"
       },
       {
+        "text": "404",
+        "ratio": 5.81,
+        "need": 3,
+        "size": 99,
+        "cls": "rt-Text rt-r-size-9 rt-r-weight-bold soft-404-co"
+      },
+      {
         "text": "真不巧，网页被小鞠吃掉了。",
-        "ratio": 13.83,
+        "ratio": 12.84,
         "need": 3,
         "size": 20,
         "cls": "rt-Text rt-r-size-4 soft-404-text"
@@ -309,21 +309,21 @@
     "lowest": [
       {
         "text": "回到主页",
-        "ratio": 6.58,
+        "ratio": 5.03,
         "need": 4.5,
         "size": 15,
         "cls": "rt-reset rt-BaseButton rt-r-size-2 rt-variant-so"
       },
       {
         "text": "404",
-        "ratio": 10.09,
+        "ratio": 10.16,
         "need": 3,
         "size": 99,
         "cls": "rt-Text rt-r-size-9 rt-r-weight-bold soft-404-co"
       },
       {
         "text": "真不巧，网页被小鞠吃掉了。",
-        "ratio": 13.33,
+        "ratio": 13.37,
         "need": 3,
         "size": 20,
         "cls": "rt-Text rt-r-size-4 soft-404-text"
@@ -339,39 +339,39 @@
     "worst": [],
     "lowest": [
       {
-        "text": "placeholder: 搜索节点名称、地区、系统...",
-        "ratio": 5.03,
-        "need": 4.5,
-        "size": 15,
-        "cls": "::placeholder"
-      },
-      {
         "text": "当前时间",
-        "ratio": 5.88,
+        "ratio": 5.19,
         "need": 4.5,
         "size": 10,
         "cls": "soft-info-label"
       },
       {
         "text": "当前在线",
-        "ratio": 5.88,
+        "ratio": 5.19,
         "need": 4.5,
         "size": 10,
         "cls": "soft-info-label"
       },
       {
         "text": "流量概览",
-        "ratio": 5.88,
+        "ratio": 5.19,
         "need": 4.5,
         "size": 10,
         "cls": "soft-info-label"
       },
       {
         "text": "网络速率",
-        "ratio": 5.88,
+        "ratio": 5.19,
         "need": 4.5,
         "size": 10,
         "cls": "soft-info-label"
+      },
+      {
+        "text": "·",
+        "ratio": 5.19,
+        "need": 4.5,
+        "size": 12,
+        "cls": "soft-node-meta-sep"
       }
     ],
     "byClass": []
@@ -385,35 +385,35 @@
     "lowest": [
       {
         "text": "内核版本: 6.8.0-31-generic",
-        "ratio": 5.77,
+        "ratio": 5.38,
         "need": 4.5,
         "size": 12,
         "cls": "text-xs text-muted-foreground opacity-75"
       },
       {
         "text": "2ff39bd0",
-        "ratio": 6.63,
+        "ratio": 5.55,
         "need": 4.5,
         "size": 12,
         "cls": "rt-Text rt-r-size-1 rt-r-tw-nowrap rt-r-ml-2 tex"
       },
       {
         "text": "CPU",
-        "ratio": 6.63,
+        "ratio": 5.55,
         "need": 4.5,
         "size": 12,
         "cls": "text-base font-bold"
       },
       {
         "text": "架构",
-        "ratio": 6.63,
+        "ratio": 5.55,
         "need": 4.5,
         "size": 12,
         "cls": "text-base font-bold"
       },
       {
         "text": "虚拟化",
-        "ratio": 6.63,
+        "ratio": 5.55,
         "need": 4.5,
         "size": 12,
         "cls": "text-base font-bold"
