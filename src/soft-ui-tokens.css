@@ -1,0 +1,171 @@
+/* Soft UI / Claymorphism warm cream design tokens.
+   Standalone sheet imported before global.css so Tailwind v4 keeps :root vars. */
+:root {
+  --sf-font: ui-rounded, "SF Pro Rounded", "SF Pro Display", "Nunito Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --sf-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sf-bg: #f3efe7;
+  --sf-bg-deep: #ebe3d8;
+  --sf-card: #faf7f0;
+  --sf-card-2: #fdfbf7;
+  --sf-card-inset: #f1e9de;
+  --sf-ink: #2f241d;
+  --sf-ink-2: #5c4e43;
+  --sf-muted: #6e6055;
+  --sf-placeholder: #77695d;
+  --sf-border: rgba(255, 255, 255, 0.55);
+  --sf-border-warm: rgba(210, 190, 165, 0.30);
+  --sf-divider: rgba(151, 124, 96, 0.16);
+  --sf-ring-track: #e7dccd;
+
+  --sf-orange: #e9742b;
+  --sf-orange-soft: #ffc08d;
+  --sf-orange-ring: #e9742b;
+  --sf-orange-ring-soft: #ffc08d;
+  --sf-orange-ink: #9c4a12;
+  --sf-orange-chip: #fbe3cf;
+  --sf-orange-button: linear-gradient(180deg, #b5531c 0%, #9e4517 100%);
+  --sf-orange-button-solid: #b5531c;
+
+  --sf-green: #5fa972;
+  --sf-green-soft: #a8ddb5;
+  --sf-green-ring: #5fa972;
+  --sf-green-ring-soft: #a8ddb5;
+  --sf-green-ink: #2f6b40;
+  --sf-green-chip: #e1f2e3;
+
+  --sf-blue: #5e93dd;
+  --sf-blue-soft: #a9ccf6;
+  --sf-blue-ring: #5e93dd;
+  --sf-blue-ring-soft: #a9ccf6;
+  --sf-blue-ink: #2a5b9e;
+  --sf-blue-chip: #e2eefb;
+
+  --sf-purple: #9b74c3;
+  --sf-purple-soft: #d7bfea;
+  --sf-purple-ring: #9b74c3;
+  --sf-purple-ring-soft: #d7bfea;
+  --sf-purple-ink: #68428f;
+  --sf-purple-chip: #efe4f6;
+
+  --sf-yellow-chip: #fbebcb;
+  --sf-yellow-ink: #855700;
+
+  --sf-radius-2xl: 28px;
+  --sf-radius-xl: 24px;
+  --sf-radius-lg: 20px;
+  --sf-radius-md: 16px;
+  --sf-radius-sm: 12px;
+
+  --sf-shadow-out:
+    12px 12px 26px rgba(166, 132, 96, 0.22),
+    -10px -10px 22px rgba(255, 255, 255, 0.92),
+    0 2px 5px rgba(166, 132, 96, 0.08);
+  --sf-shadow-out-sm:
+    6px 6px 14px rgba(166, 132, 96, 0.20),
+    -5px -5px 12px rgba(255, 255, 255, 0.90);
+  --sf-shadow-out-xs:
+    3px 3px 8px rgba(166, 132, 96, 0.18),
+    -3px -3px 7px rgba(255, 255, 255, 0.88);
+  --sf-shadow-hover:
+    16px 16px 34px rgba(166, 132, 96, 0.26),
+    -12px -12px 26px rgba(255, 255, 255, 0.95),
+    0 3px 7px rgba(166, 132, 96, 0.08);
+  --sf-shadow-in:
+    inset 4px 4px 9px rgba(160, 126, 90, 0.20),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.86);
+  --sf-shadow-in-sm:
+    inset 2px 2px 4px rgba(160, 126, 90, 0.20),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.82);
+  --sf-highlight:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+
+  --sf-bg-glow:
+    radial-gradient(42% 46% at 90% 92%, rgba(244, 148, 82, 0.32) 0%, transparent 65%),
+    radial-gradient(38% 42% at 6% 8%, rgba(255, 236, 206, 0.80) 0%, transparent 62%),
+    radial-gradient(46% 40% at 54% 28%, rgba(255, 255, 255, 0.55) 0%, transparent 66%),
+    linear-gradient(135deg, #f6f0e7 0%, #f0e9de 55%, #f7ebe1 100%);
+  --sf-offline-opacity: 0.62;
+  --sf-scroll-thumb: rgba(151, 124, 96, 0.34);
+}
+
+.dark {
+  --sf-bg: #211813;
+  --sf-bg-deep: #19120e;
+  --sf-card: #2d221c;
+  --sf-card-2: #352920;
+  --sf-card-inset: #241b16;
+  --sf-ink: #f7efe5;
+  --sf-ink-2: #d4c4b4;
+  --sf-muted: #b8a797;
+  --sf-placeholder: #c1b1a2;
+  --sf-border: rgba(255, 255, 255, 0.06);
+  --sf-border-warm: rgba(255, 255, 255, 0.07);
+  --sf-divider: rgba(255, 236, 214, 0.12);
+  --sf-ring-track: #4a3a2f;
+
+  --sf-orange: #ff9c5c;
+  --sf-orange-soft: #ffc49a;
+  --sf-orange-ring: #ff9c5c;
+  --sf-orange-ring-soft: #ffc49a;
+  --sf-orange-ink: #ffbd90;
+  --sf-orange-chip: #49301f;
+  --sf-orange-button: linear-gradient(180deg, #b8551d 0%, #a64a18 100%);
+  --sf-orange-button-solid: #b8551d;
+
+  --sf-green: #7fd091;
+  --sf-green-soft: #a8e3b4;
+  --sf-green-ring: #7fd091;
+  --sf-green-ring-soft: #a8e3b4;
+  --sf-green-ink: #a8e8b6;
+  --sf-green-chip: #253b2a;
+
+  --sf-blue: #78aefa;
+  --sf-blue-soft: #b0d0ff;
+  --sf-blue-ring: #78aefa;
+  --sf-blue-ring-soft: #b0d0ff;
+  --sf-blue-ink: #b6d3ff;
+  --sf-blue-chip: #223247;
+
+  --sf-purple: #c39ce3;
+  --sf-purple-soft: #dcc3f2;
+  --sf-purple-ring: #c39ce3;
+  --sf-purple-ring-soft: #dcc3f2;
+  --sf-purple-ink: #e0c7f5;
+  --sf-purple-chip: #382b45;
+
+  --sf-yellow-chip: #473821;
+  --sf-yellow-ink: #ffd58a;
+
+  --sf-shadow-out:
+    10px 10px 24px rgba(8, 5, 3, 0.62),
+    -8px -8px 20px rgba(92, 70, 54, 0.32),
+    0 2px 6px rgba(0, 0, 0, 0.30);
+  --sf-shadow-out-sm:
+    6px 6px 14px rgba(8, 5, 3, 0.55),
+    -5px -5px 12px rgba(92, 70, 54, 0.28);
+  --sf-shadow-out-xs:
+    3px 3px 8px rgba(8, 5, 3, 0.50),
+    -3px -3px 7px rgba(92, 70, 54, 0.24);
+  --sf-shadow-hover:
+    14px 14px 30px rgba(6, 4, 2, 0.66),
+    -10px -10px 24px rgba(98, 76, 58, 0.34),
+    0 3px 8px rgba(0, 0, 0, 0.32);
+  --sf-shadow-in:
+    inset 4px 4px 9px rgba(8, 5, 3, 0.60),
+    inset -4px -4px 9px rgba(92, 70, 54, 0.26);
+  --sf-shadow-in-sm:
+    inset 2px 2px 4px rgba(8, 5, 3, 0.56),
+    inset -2px -2px 4px rgba(92, 70, 54, 0.22);
+  --sf-highlight:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+
+  --sf-bg-glow:
+    radial-gradient(42% 46% at 90% 92%, rgba(203, 104, 47, 0.22) 0%, transparent 64%),
+    radial-gradient(40% 44% at 8% 8%, rgba(82, 52, 35, 0.42) 0%, transparent 62%),
+    radial-gradient(46% 42% at 52% 30%, rgba(66, 48, 34, 0.30) 0%, transparent 64%),
+    linear-gradient(135deg, #221914 0%, #1b1410 55%, #241a14 100%);
+  --sf-offline-opacity: 0.58;
+  --sf-scroll-thumb: rgba(201, 178, 152, 0.30);
+}
