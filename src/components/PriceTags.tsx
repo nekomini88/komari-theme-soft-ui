@@ -22,16 +22,8 @@ const PriceTags = React.memo(({
 } & React.ComponentProps<typeof Flex>) => {
   const [t] = useTranslation();
 
-  if (price == 0) {
-    return (
-      <Flex gap="1" {...props} wrap="wrap" className="km-price-tags">
-        <CustomTags tags={tags} />
-      </Flex>
-    );
-  }
-
-  return (
-    <Flex gap="1" {...props} wrap="wrap" className="km-price-tags">
+  const ipTags = (
+    <>
       {ip4 && (
         <Badge size="1" variant="soft" className="text-sm" color="green">
           <label className="flex justify-center items-center gap-1 text-xs">
@@ -49,7 +41,21 @@ const PriceTags = React.memo(({
           </label>
         </Badge>
       )}
+    </>
+  );
 
+  if (price == 0) {
+    return (
+      <Flex gap="1" {...props} wrap="wrap" className="km-price-tags">
+        {ipTags}
+        <CustomTags tags={tags} />
+      </Flex>
+    );
+  }
+
+  return (
+    <Flex gap="1" {...props} wrap="wrap" className="km-price-tags">
+      {ipTags}
       <Badge color="iris" size="1" variant="soft" className="text-sm">
         <label className="text-xs">
           {price == -1 ? t("common.free") : `${currency}${price}`}/

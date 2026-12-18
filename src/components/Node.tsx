@@ -395,6 +395,8 @@ const Node = React.memo(
               expired_at={basic.expired_at}
               currency={basic.currency}
               tags={basic.tags || ""}
+              ip4={showIpTagsInCard ? basic.ipv4 : undefined}
+              ip6={showIpTagsInCard ? basic.ipv6 : undefined}
             />
           </Flex>
       </Card>

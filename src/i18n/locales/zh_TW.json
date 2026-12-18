@@ -1950,5 +1950,9 @@
     "mode": "顯示模式"
   },
   "warn_https": "當前連線不是 HTTPS！您的敏感資料存在嚴重風險。請立即採取措施確保連線安全！複製操作可能無法使用！",
-  "warn_websocket": "RPC2 請求失敗，請檢查網路連線或伺服器狀態！"
+  "warn_websocket": "RPC2 請求失敗，請檢查網路連線或伺服器狀態！",
+  "soft": {
+    "resourceOverview": "資源概覽",
+    "nodeResourceUsage": "節點資源使用"
+  }
 }

@@ -57,6 +57,7 @@ const Index = () => {
   const listLoading = isLoading && !nodeList;
   const liveLoading = live_data === null && showCallout;
   const statsLoading = listLoading || liveLoading;
+  const liveUnavailable = live_data === null && !showCallout;
   const [shownError, setShownError] = React.useState<string | null>(error);
   if (error && error !== shownError) setShownError(error);
   useEffect(() => {
@@ -286,6 +287,7 @@ const Index = () => {
         liveData={liveData}
         onlineSet={onlineSet}
         loading={statsLoading}
+        unavailable={liveUnavailable}
       />
       {/* 拉取节点失败：提示条展开在列表上方（停留一会儿再收起，轮询重试不会让它反复开合） */}
       <Collapse open={!!shownError} aria-hidden={!shownError}>

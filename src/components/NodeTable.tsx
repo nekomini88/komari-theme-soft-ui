@@ -611,6 +611,7 @@ const TableNodeName = ({ uuid, name }: { uuid: string; name: string }) => {
   return (
     <label
       className="max-w-[150px] font-bold text-lg truncate"
+      title={name}
       style={sharedHeroStyle(isSharedHero)}
     >
       {name}

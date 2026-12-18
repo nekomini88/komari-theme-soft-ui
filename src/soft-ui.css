@@ -1021,6 +1021,7 @@ body:has(.km-loading-card) {
   background-color: var(--sf-bg) !important;
   background-image: var(--sf-bg-glow) !important;
   background-attachment: fixed;
+  overflow: hidden;
 }
 .km-page-404 {
   display: flex !important;
@@ -1086,7 +1087,9 @@ body:has(.km-loading-card) {
 
 .km-loading-card {
   width: min(340px, calc(100vw - 32px));
-  margin: 30vh auto 0 !important;
+  margin: 0 auto !important;
+  position: relative;
+  top: 30vh;
   padding: 26px 24px 22px;
   border-radius: 28px;
   border: 1px solid var(--sf-border);

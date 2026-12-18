@@ -16,7 +16,8 @@
 - **详情页**：软质页头卡片（标题 + 8 位短 UUID 胶囊，完整 UUID 在 `title`）+ 4 个大型环形仪表（总流量无配额时环内显示累计流量，下方显示 ↑/↓ 累计）+ 内凹信息网格 + 圆角服务器列表侧栏 + 软影图表卡片与胶囊工具控件。
 - **图表与文案**：默认图表标题走 i18n key（5 语言：CPU 使用率 / 内存 / 磁盘 / 网络 / 延迟），用户自定义标题原样保留；加载页移除官方随机彩蛋文案，仅保留 `loading` 翻译。
 - **404 / 加载页**：同一套暖奶油渐变背景上的居中软质卡片；404 大号暖橙粗体、深棕提示文案与胶囊返回按钮；加载卡片 28px 圆角软影。
-- **对比度**：按 WCAG AA 校验，首页/详情/表格 × 浅色/深色全部全页文本扫描 0 违规（取暖奶油底与较浅深色卡面作保守背景）。
+- **对比度**：按 WCAG AA 校验，首页/详情/表格/404 × 浅色/深色 + 移动首页/详情全部全页文本扫描 0 违规，最差通过项 ≥4.58；探针与逐项结果见 `scripts/contrast-probe-soft.js`、`docs/contrast-evidence-20261218.json`。
+- **流量配额**：KPI 只聚合有配额在线节点，并复用 `computeTrafficQuotaUsed` 按各节点 `traffic_limit_type`（sum/max/min/up/down）计算；详情页与卡片口径一致。
 - **动效**：环形弧与细进度条 0.65–0.7s 缓动；`prefers-reduced-motion` 关闭装饰过渡。
 
 ## 后台 managed 配置（`komari-theme.json`，共 8 键）
@@ -42,9 +43,11 @@
 ## 实测摘要
 
 - `tsc -b` 0 错、`npm run build` 退出码 0（约 20s）
+- `npm run test:soft`：6 组通过（流量 max/sum/无配额/无数据聚合、PriceTags price=0 的 V4/V6 SSR 渲染）
 - 桌面 1440×1000 / 移动 390×844：`scrollWidth == clientWidth`，无横向溢出
-- 全页对比扫描：首页浅/深色、详情浅/深色、表格浅/深色、404 深色均为 0 违规
+- 全页对比扫描：首页/详情/表格/404 浅深色 + 移动首页/详情共 10 次 sweep，全部 0 违规
 - 后台默认值接线（临时切换部署清单并复原）：`brandTitle`、`appearanceDefault=dark`、`defaultViewMode=table` 均生效；已恢复 `''` / `system` / `grid`
+- RPC2 不可用：首页 KPI 显示 `—` 不再显示假 0；加载页 `scrollHeight == innerHeight` 无接缝/无滚动条
 - 离线真实样本当前未出现（6/6 在线）；离线降透明 + 最后上报时间已接线，未取得真实离线节点截图
 
 ## License

@@ -6,8 +6,15 @@ import type { LiveData } from "@/types/LiveData";
 import { useNodeList } from "@/contexts/NodeListContext";
 import { useLiveData } from "@/contexts/LiveDataContext";
 import { formatBytes } from "@/utils/unitHelper";
+import { computeTrafficQuotaUsed } from "@/utils/trafficQuota";
+import { aggregateSoftKpi } from "@/utils/softMetrics";
 
 export type RingTone = "orange" | "green" | "blue" | "purple";
+
+function formatQuotaPercent(pct: number): string {
+  const safe = Number.isFinite(pct) ? Math.max(0, pct) : 0;
+  return `${safe < 10 ? safe.toFixed(1) : Math.round(safe)}%`;
+}
 
 type RingGaugeProps = {
   value: number;
@@ -39,12 +46,13 @@ export function RingGauge({
   const offset = circumference * (1 - (loading ? 0 : safeValue / 100));
   const shown = loading ? "—" : display ?? `${Math.round(safeValue)}%`;
   const long = shown.length > 6;
+  const ariaLabel = [label, shown, sublabel && sublabel !== "—" ? sublabel : ""].filter(Boolean).join(": ");
 
   return (
     <div
       className={`soft-ring soft-ring-${tone} ${size >= 110 ? "soft-ring-lg" : "soft-ring-sm"}`}
       role="img"
-      aria-label={`${label}: ${shown}`}
+      aria-label={ariaLabel}
       style={{ maxWidth: "100%" }}
     >
       <div className="soft-ring-svg-wrap" style={{ width: size, height: size }}>
@@ -87,100 +95,41 @@ export function RingGauge({
   );
 }
 
-type Aggregates = {
-  cpu: number;
-  memory: number;
-  disk: number;
-  trafficPercent: number | null;
-  onlineCount: number;
-  totalCount: number;
-  memUsed: number;
-  memTotal: number;
-  diskUsed: number;
-  diskTotal: number;
-  trafficTotal: number;
-  trafficLimit: number;
-};
-
-function aggregate(
-  nodes: NodeBasicInfo[],
-  liveData: LiveData | undefined,
-  onlineSet: ReadonlySet<string>,
-): Aggregates {
-  let cpuSum = 0;
-  let cpuCount = 0;
-  let memUsed = 0;
-  let memTotal = 0;
-  let diskUsed = 0;
-  let diskTotal = 0;
-  let trafficUp = 0;
-  let trafficDown = 0;
-  let trafficLimit = 0;
-  let onlineCount = 0;
-
-  for (const node of nodes) {
-    if (!onlineSet.has(node.uuid)) continue;
-    onlineCount += 1;
-    const rec = liveData?.data?.[node.uuid];
-    if (!rec) continue;
-    const cpuUsage = Number(rec.cpu?.usage);
-    if (Number.isFinite(cpuUsage)) {
-      cpuSum += cpuUsage;
-      cpuCount += 1;
-    }
-    if (node.mem_total > 0) {
-      const used = Number(rec.ram?.used);
-      if (Number.isFinite(used)) {
-        memUsed += Math.max(0, used);
-        memTotal += node.mem_total;
-      }
-    }
-    if (node.disk_total > 0) {
-      const used = Number(rec.disk?.used);
-      if (Number.isFinite(used)) {
-        diskUsed += Math.max(0, used);
-        diskTotal += node.disk_total;
-      }
-    }
-    trafficUp += Number(rec.network?.totalUp) || 0;
-    trafficDown += Number(rec.network?.totalDown) || 0;
-    if (node.traffic_limit > 0) trafficLimit += node.traffic_limit;
-  }
-
-  const trafficTotal = trafficUp + trafficDown;
-  return {
-    cpu: cpuCount ? cpuSum / cpuCount : 0,
-    memory: memTotal > 0 ? (memUsed / memTotal) * 100 : 0,
-    disk: diskTotal > 0 ? (diskUsed / diskTotal) * 100 : 0,
-    trafficPercent: trafficLimit > 0 ? (trafficTotal / trafficLimit) * 100 : null,
-    onlineCount,
-    totalCount: nodes.length,
-    memUsed,
-    memTotal,
-    diskUsed,
-    diskTotal,
-    trafficTotal,
-    trafficLimit,
-  };
-}
-
 /** Overview KPI row: four large Soft UI ring gauges (CPU / Memory / Disk / Traffic). */
 export function SoftKpiRings({
   nodes,
   liveData,
   onlineSet,
   loading = false,
+  unavailable = false,
 }: {
   nodes: NodeBasicInfo[];
   liveData: LiveData;
   onlineSet: ReadonlySet<string>;
   loading?: boolean;
+  unavailable?: boolean;
 }) {
   const { t } = useTranslation();
   const stats = useMemo(
-    () => aggregate(nodes, liveData, onlineSet),
+    () => aggregateSoftKpi(nodes, liveData, onlineSet),
     [nodes, liveData, onlineSet],
   );
+  const pending = loading || unavailable;
+  const dash = (value: string) => (pending ? "—" : value);
+  const hasQuota = stats.trafficLimit > 0;
+  const cpuSub = pending
+    ? "—"
+    : `${stats.onlineCount}/${stats.totalCount} ${t("nodeCard.online")}`;
+  const trafficDisplay = pending || stats.onlineCount === 0
+    ? "—"
+    : hasQuota
+      ? formatQuotaPercent(stats.trafficPercent ?? 0)
+      : formatBytes(stats.trafficTotal);
+  const trafficSub = pending || stats.onlineCount === 0
+    ? "—"
+    : hasQuota
+      ? `${formatBytes(stats.quotaUsed)} / ${formatBytes(stats.trafficLimit)}`
+      : "—";
   const cards = [
     {
       key: "cpu",
@@ -188,8 +137,8 @@ export function SoftKpiRings({
       icon: <Cpu size={18} />,
       title: "CPU",
       value: stats.cpu,
-      display: `${Math.round(stats.cpu)}%`,
-      sub: `${stats.onlineCount}/${stats.totalCount} ${t("nodeCard.online")}`,
+      display: dash(stats.cpuSamples > 0 ? `${Math.round(stats.cpu)}%` : "—"),
+      sub: cpuSub,
     },
     {
       key: "memory",
@@ -197,8 +146,8 @@ export function SoftKpiRings({
       icon: <MemoryStick size={18} />,
       title: t("nodeCard.ram"),
       value: stats.memory,
-      display: `${Math.round(stats.memory)}%`,
-      sub: `${formatBytes(stats.memUsed)} / ${formatBytes(stats.memTotal)}`,
+      display: dash(stats.memTotal > 0 ? `${Math.round(stats.memory)}%` : "—"),
+      sub: dash(stats.memTotal > 0 ? `${formatBytes(stats.memUsed)} / ${formatBytes(stats.memTotal)}` : "—"),
     },
     {
       key: "disk",
@@ -206,8 +155,8 @@ export function SoftKpiRings({
       icon: <HardDrive size={18} />,
       title: t("nodeCard.disk"),
       value: stats.disk,
-      display: `${Math.round(stats.disk)}%`,
-      sub: `${formatBytes(stats.diskUsed)} / ${formatBytes(stats.diskTotal)}`,
+      display: dash(stats.diskTotal > 0 ? `${Math.round(stats.disk)}%` : "—"),
+      sub: dash(stats.diskTotal > 0 ? `${formatBytes(stats.diskUsed)} / ${formatBytes(stats.diskTotal)}` : "—"),
     },
     {
       key: "traffic",
@@ -215,13 +164,16 @@ export function SoftKpiRings({
       icon: <Network size={18} />,
       title: t("nodeCard.totalTraffic"),
       value: stats.trafficPercent ?? 0,
-      display: stats.trafficPercent === null ? "—" : `${Math.round(stats.trafficPercent)}%`,
-      sub: `${formatBytes(stats.trafficTotal)}${stats.trafficLimit > 0 ? ` / ${formatBytes(stats.trafficLimit)}` : ""}`,
+      display: trafficDisplay,
+      sub: trafficSub,
     },
   ];
 
   return (
-    <section className={`soft-kpi-rings${loading ? " is-loading" : ""}`} aria-label="资源概览">
+    <section
+      className={`soft-kpi-rings${pending ? " is-loading" : ""}`}
+      aria-label={t("soft.resourceOverview")}
+    >
       {cards.map((card) => (
         <article className={`soft-card soft-kpi-card tone-${card.tone}`} key={card.key}>
           <div className="soft-kpi-head">
@@ -237,7 +189,7 @@ export function SoftKpiRings({
             sublabel={card.sub}
             tone={card.tone}
             size={124}
-            loading={loading}
+            loading={pending}
             hideLabel
           />
         </article>
@@ -304,16 +256,22 @@ export function SoftDetailGauges({ uuid }: { uuid: string }) {
   const loading = !live_data;
   const memPct = node && node.mem_total > 0 && rec ? (rec.ram.used / node.mem_total) * 100 : 0;
   const diskPct = node && node.disk_total > 0 && rec ? (rec.disk.used / node.disk_total) * 100 : 0;
-  const trafficTotal = (rec?.network?.totalUp || 0) + (rec?.network?.totalDown || 0);
-  const trafficPct = node && node.traffic_limit > 0 ? (trafficTotal / node.traffic_limit) * 100 : null;
+  const trafficUp = Number(rec?.network?.totalUp) || 0;
+  const trafficDown = Number(rec?.network?.totalDown) || 0;
+  const trafficTotal = trafficUp + trafficDown;
+  const hasQuota = Boolean(node && Number.isFinite(node.traffic_limit) && node.traffic_limit > 0);
+  const quotaUsed = hasQuota && node
+    ? computeTrafficQuotaUsed(trafficUp, trafficDown, node.traffic_limit_type ?? "sum")
+    : 0;
+  const trafficPct = hasQuota && node ? (quotaUsed / node.traffic_limit) * 100 : null;
   const trafficSub = node && rec
-    ? node.traffic_limit > 0
-      ? `${formatBytes(trafficTotal)} / ${formatBytes(node.traffic_limit)}`
-      : `↑ ${formatBytes(rec.network.totalUp || 0)}  ↓ ${formatBytes(rec.network.totalDown || 0)}`
+    ? hasQuota && node
+      ? `${formatBytes(quotaUsed)} / ${formatBytes(node.traffic_limit)}`
+      : `↑ ${formatBytes(trafficUp)}  ↓ ${formatBytes(trafficDown)}`
     : undefined;
 
   return (
-    <section className="soft-card soft-detail-gauges" aria-label="节点资源使用">
+    <section className="soft-card soft-detail-gauges" aria-label={t("soft.nodeResourceUsage")}>
       <div className="soft-detail-gauge-item">
         <RingGauge
           value={rec?.cpu?.usage ?? 0}
@@ -347,7 +305,7 @@ export function SoftDetailGauges({ uuid }: { uuid: string }) {
         <RingGauge
           value={trafficPct ?? 0}
           label={t("nodeCard.totalTraffic")}
-          display={trafficPct === null ? formatBytes(trafficTotal) : `${Math.round(trafficPct)}%`}
+          display={trafficPct === null ? formatBytes(trafficTotal) : formatQuotaPercent(trafficPct)}
           sublabel={trafficSub}
           tone="blue"
           size={128}

@@ -1,0 +1,552 @@
+{
+  "theme": "Komari Soft UI v1.0.0",
+  "generated_at": "2026-12-18",
+  "probe": "scripts/contrast-probe-soft.js",
+  "method": {
+    "threshold": "WCAG AA: body >= 4.5, large text (>=24px or >=18.66px bold) >= 3.0",
+    "color_resolution": "CSS color parsed via 1x1 canvas (oklch/lab safe); parent opacity chain multiplied",
+    "background_basis": {
+      "light": [
+        243,
+        239,
+        231
+      ],
+      "dark": [
+        53,
+        41,
+        32
+      ]
+    },
+    "note": "Soft UI cards use gradients; sweep composes translucent backgroundColor layers over a conservative cream / lighter-dark-card base. Lowest passing ratios are recorded for auditability."
+  },
+  "sweeps": {
+    "home_light": {
+      "mode": "sweep",
+      "state": "light",
+      "checked": 182,
+      "fails": 0,
+      "worst": [],
+      "lowest": [
+        {
+          "text": "余196天",
+          "ratio": 4.58,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        },
+        {
+          "text": "在线",
+          "ratio": 4.58,
+          "need": 4.5,
+          "size": 11,
+          "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
+        },
+        {
+          "text": "余196天",
+          "ratio": 4.58,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        },
+        {
+          "text": "余162天",
+          "ratio": 4.58,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        },
+        {
+          "text": "在线",
+          "ratio": 4.58,
+          "need": 4.5,
+          "size": 11,
+          "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
+        }
+      ],
+      "byClass": []
+    },
+    "home_dark": {
+      "mode": "sweep",
+      "state": "dark",
+      "checked": 182,
+      "fails": 0,
+      "worst": [],
+      "lowest": [
+        {
+          "text": "$10/年",
+          "ratio": 6.68,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        },
+        {
+          "text": "$10/年",
+          "ratio": 6.68,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        },
+        {
+          "text": "$28.99/年",
+          "ratio": 6.68,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        },
+        {
+          "text": "$28.99/年",
+          "ratio": 6.68,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        },
+        {
+          "text": "¥168/年",
+          "ratio": 6.68,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        }
+      ],
+      "byClass": []
+    },
+    "table_light": {
+      "mode": "sweep",
+      "state": "light",
+      "checked": 107,
+      "fails": 0,
+      "worst": [],
+      "lowest": [
+        {
+          "text": "在线",
+          "ratio": 4.9,
+          "need": 4.5,
+          "size": 11,
+          "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft"
+        },
+        {
+          "text": "余196天",
+          "ratio": 4.9,
+          "need": 4.5,
+          "size": 11,
+          "cls": "text-xs"
+        },
+        {
+          "text": "在线",
+          "ratio": 4.9,
+          "need": 4.5,
+          "size": 11,
+          "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft"
+        },
+        {
+          "text": "余162天",
+          "ratio": 4.9,
+          "need": 4.5,
+          "size": 11,
+          "cls": "text-xs"
+        },
+        {
+          "text": "在线",
+          "ratio": 4.9,
+          "need": 4.5,
+          "size": 11,
+          "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft"
+        }
+      ],
+      "byClass": []
+    },
+    "table_dark": {
+      "mode": "sweep",
+      "state": "dark",
+      "checked": 107,
+      "fails": 0,
+      "worst": [],
+      "lowest": [
+        {
+          "text": "$10/年",
+          "ratio": 6.3,
+          "need": 4.5,
+          "size": 11,
+          "cls": "text-xs"
+        },
+        {
+          "text": "$28.99/年",
+          "ratio": 6.3,
+          "need": 4.5,
+          "size": 11,
+          "cls": "text-xs"
+        },
+        {
+          "text": "¥168/年",
+          "ratio": 6.3,
+          "need": 4.5,
+          "size": 11,
+          "cls": "text-xs"
+        },
+        {
+          "text": "在线",
+          "ratio": 8.82,
+          "need": 4.5,
+          "size": 11,
+          "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft"
+        },
+        {
+          "text": "余196天",
+          "ratio": 8.82,
+          "need": 4.5,
+          "size": 11,
+          "cls": "text-xs"
+        }
+      ],
+      "byClass": []
+    },
+    "detail_light": {
+      "mode": "sweep",
+      "state": "light",
+      "checked": 155,
+      "fails": 0,
+      "worst": [],
+      "lowest": [
+        {
+          "text": "实时",
+          "ratio": 5.13,
+          "need": 4.5,
+          "size": 13,
+          "cls": "rt-SegmentedControlItemLabelActive"
+        },
+        {
+          "text": "S",
+          "ratio": 5.13,
+          "need": 4.5,
+          "size": 13,
+          "cls": "rt-SegmentedControlItemLabelActive"
+        },
+        {
+          "text": "S",
+          "ratio": 5.13,
+          "need": 4.5,
+          "size": 13,
+          "cls": "rt-SegmentedControlItemLabelActive"
+        },
+        {
+          "text": "S",
+          "ratio": 5.13,
+          "need": 4.5,
+          "size": 13,
+          "cls": "rt-SegmentedControlItemLabelActive"
+        },
+        {
+          "text": "L",
+          "ratio": 5.13,
+          "need": 4.5,
+          "size": 13,
+          "cls": "rt-SegmentedControlItemLabelActive"
+        }
+      ],
+      "byClass": []
+    },
+    "detail_dark": {
+      "mode": "sweep",
+      "state": "dark",
+      "checked": 155,
+      "fails": 0,
+      "worst": [],
+      "lowest": [
+        {
+          "text": "内核版本: 6.8.0-31-generic",
+          "ratio": 8.81,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs text-muted-foreground opacity-75"
+        },
+        {
+          "text": "未分组",
+          "ratio": 9.94,
+          "need": 4.5,
+          "size": 12,
+          "cls": "km-instance-server-group px-3 py-1 text-xs font-"
+        },
+        {
+          "text": "2ff39bd0",
+          "ratio": 9.94,
+          "need": 4.5,
+          "size": 12,
+          "cls": "rt-Text rt-r-size-1 rt-r-tw-nowrap rt-r-ml-2 tex"
+        },
+        {
+          "text": "CPU",
+          "ratio": 9.94,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-base font-bold"
+        },
+        {
+          "text": "架构",
+          "ratio": 9.94,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-base font-bold"
+        }
+      ],
+      "byClass": []
+    },
+    "404_light": {
+      "mode": "sweep",
+      "state": "light",
+      "checked": 3,
+      "fails": 0,
+      "worst": [],
+      "lowest": [
+        {
+          "text": "回到主页",
+          "ratio": 4.98,
+          "need": 4.5,
+          "size": 15,
+          "cls": "rt-reset rt-BaseButton rt-r-size-2 rt-variant-so"
+        },
+        {
+          "text": "404",
+          "ratio": 5.38,
+          "need": 3,
+          "size": 99,
+          "cls": "rt-Text rt-r-size-9 rt-r-weight-bold soft-404-co"
+        },
+        {
+          "text": "真不巧，网页被小鞠吃掉了。",
+          "ratio": 13.16,
+          "need": 3,
+          "size": 20,
+          "cls": "rt-Text rt-r-size-4 soft-404-text"
+        }
+      ],
+      "byClass": []
+    },
+    "404_dark": {
+      "mode": "sweep",
+      "state": "dark",
+      "checked": 3,
+      "fails": 0,
+      "worst": [],
+      "lowest": [
+        {
+          "text": "回到主页",
+          "ratio": 4.82,
+          "need": 4.5,
+          "size": 15,
+          "cls": "rt-reset rt-BaseButton rt-r-size-2 rt-variant-so"
+        },
+        {
+          "text": "404",
+          "ratio": 10.74,
+          "need": 3,
+          "size": 99,
+          "cls": "rt-Text rt-r-size-9 rt-r-weight-bold soft-404-co"
+        },
+        {
+          "text": "真不巧，网页被小鞠吃掉了。",
+          "ratio": 15.3,
+          "need": 3,
+          "size": 20,
+          "cls": "rt-Text rt-r-size-4 soft-404-text"
+        }
+      ],
+      "byClass": []
+    },
+    "mobile_home_light": {
+      "mode": "sweep",
+      "state": "light",
+      "checked": 183,
+      "fails": 0,
+      "worst": [],
+      "lowest": [
+        {
+          "text": "余196天",
+          "ratio": 4.58,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        },
+        {
+          "text": "在线",
+          "ratio": 4.58,
+          "need": 4.5,
+          "size": 11,
+          "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
+        },
+        {
+          "text": "余196天",
+          "ratio": 4.58,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        },
+        {
+          "text": "余162天",
+          "ratio": 4.58,
+          "need": 4.5,
+          "size": 12,
+          "cls": "text-xs"
+        },
+        {
+          "text": "在线",
+          "ratio": 4.58,
+          "need": 4.5,
+          "size": 11,
+          "cls": "rt-reset rt-Badge rt-r-size-1 rt-variant-soft km"
+        }
+      ],
+      "byClass": []
+    },
+    "mobile_detail_light": {
+      "mode": "sweep",
+      "state": "light",
+      "checked": 147,
+      "fails": 0,
+      "worst": [],
+      "lowest": [
+        {
+          "text": "实时",
+          "ratio": 5.13,
+          "need": 4.5,
+          "size": 13,
+          "cls": "rt-SegmentedControlItemLabelActive"
+        },
+        {
+          "text": "S",
+          "ratio": 5.13,
+          "need": 4.5,
+          "size": 13,
+          "cls": "rt-SegmentedControlItemLabelActive"
+        },
+        {
+          "text": "S",
+          "ratio": 5.13,
+          "need": 4.5,
+          "size": 13,
+          "cls": "rt-SegmentedControlItemLabelActive"
+        },
+        {
+          "text": "S",
+          "ratio": 5.13,
+          "need": 4.5,
+          "size": 13,
+          "cls": "rt-SegmentedControlItemLabelActive"
+        },
+        {
+          "text": "L",
+          "ratio": 5.13,
+          "need": 4.5,
+          "size": 13,
+          "cls": "rt-SegmentedControlItemLabelActive"
+        }
+      ],
+      "byClass": []
+    }
+  },
+  "checks": {
+    "desktop": {
+      "home_light": {
+        "lang": "zh-CN",
+        "brand": "NekoVPS",
+        "kpi": [
+          "CPU 3% 6/6 在线",
+          "内存 17% 7.54 GB / 45.47 GB",
+          "磁盘 16% 833.15 GB / 5.05 TB",
+          "总流量 0.7% 137.89 GB / 19.53 TB"
+        ],
+        "top": [
+          "当前时间 12:53:08 AM",
+          "当前在线 6 / 6",
+          "点亮地区 3",
+          "流量概览 ↑ 626.42 GB / ↓ 699.61 GB",
+          "网络速率 ↑ 20 KB/s / ↓ 40 KB/s"
+        ],
+        "overflow": 0,
+        "nodeCards": 6,
+        "nodeRings": 18,
+        "nodeBars": 18
+      },
+      "table_light": {
+        "rows": 6,
+        "cards": 0,
+        "head": [
+          "",
+          "节点名称",
+          "操作系统",
+          "状态",
+          "CPU",
+          "内存",
+          "磁盘"
+        ],
+        "overflow": 0
+      },
+      "detail_light": {
+        "rings": [
+          "1% CPU",
+          "41% 内存 397.4 MB / 961.7 MB",
+          "65% 磁盘 6.31 GB / 9.74 GB",
+          "5.31 GB 总流量 ↑ 1.90 GB ↓ 3.41 GB"
+        ],
+        "charts": 5,
+        "sidebar": true,
+        "overflow": 0,
+        "uuidShort": "2ff39bd0"
+      },
+      "404_light": {
+        "text": "404 真不巧，网页被小鞠吃掉了。 回到主页",
+        "card": true
+      },
+      "404_dark": {
+        "text": "404 真不巧，网页被小鞠吃掉了。 回到主页",
+        "card": true
+      }
+    },
+    "mobile": {
+      "home": {
+        "lang": "zh-CN",
+        "overflow": 0,
+        "nav": "NekoVPS 在线 6/6 登录",
+        "kpiCols": "175px 175px",
+        "kpi": [
+          "CPU 4% 6/6 在线",
+          "内存 17% 7.70 GB / 45.47 GB",
+          "磁盘 16% 833.18 GB / 5.05 TB",
+          "总流量 0.7% 137.89 GB / 19.53 TB"
+        ]
+      },
+      "cards": {
+        "overflow": 0,
+        "cards": 6,
+        "rings": 18,
+        "bars": 18,
+        "cardW": 362,
+        "ringOverflow": false
+      },
+      "detail": {
+        "overflow": 0,
+        "gaugesCols": "162px 162px",
+        "rings": [
+          "1% CPU",
+          "41% 内存 397.4 MB / 961.7 MB",
+          "65% 磁盘 6.31 GB / 9.74 GB",
+          "5.31 GB 总流量 ↑ 1.90 GB ↓ 3.41 GB"
+        ],
+        "ringOverflow": false
+      }
+    }
+  },
+  "unit_tests": {
+    "command": "npm run test:soft",
+    "groups": 6,
+    "covers": [
+      "online-only aggregation",
+      "weighted memory/disk",
+      "CPU average",
+      "traffic max vs sum quota",
+      "unmetered exclusion",
+      "null quota",
+      "zero samples no NaN",
+      "PriceTags V4/V6 for price=0 and paid nodes"
+    ]
+  }
+}
