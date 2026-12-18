@@ -1,6 +1,5 @@
 import {
   Callout,
-  Card,
   Flex,
   Text,
   Popover,
@@ -20,15 +19,8 @@ import Loading from "@/components/loading";
 import { Settings } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import type { LiveData } from "@/types/LiveData";
-import { AnimatePresence, motion } from "motion/react";
-import {
-  CONTENT_MOTION,
-  MOTION_DURATION,
-  MOTION_EASE,
-  MOTION_SPRING,
-} from "@/lib/motion";
-import { useKmReducedMotion } from "@/components/motion/MotionProvider";
-import { AnimatedNumber, AutoHeight, Collapse } from "@/components/motion";
+import { MOTION_DURATION } from "@/lib/motion";
+import { AnimatedNumber, Collapse } from "@/components/motion";
 import { Skeletonize, skeletonText } from "@/components/ui/skeleton";
 import { SoftKpiRings } from "@/components/SoftUI";
 
@@ -39,7 +31,6 @@ const EMPTY_LIVE_DATA: LiveData = { online: [], data: {} };
 const STATUS_CARD_VISIBILITY_DEFAULTS = {
   currentTime: true,
   currentOnline: true,
-  regionOverview: true,
   trafficOverview: true,
   networkSpeed: true,
 };
@@ -75,7 +66,6 @@ const Index = () => {
   >("statusCardsVisibility", STATUS_CARD_VISIBILITY_DEFAULTS);
 
   const summaryStats = useMemo(() => {
-    const regions = new Set<string>();
     let totalUp = 0;
     let totalDown = 0;
     let speedUp = 0;
@@ -84,7 +74,6 @@ const Index = () => {
     for (const node of nodeList ?? []) {
       if (!onlineSet.has(node.uuid)) continue;
 
-      regions.add(node.region);
       const record = liveData.data[node.uuid];
       if (!record) continue;
 
@@ -95,7 +84,6 @@ const Index = () => {
     }
 
     return {
-      regionCount: regions.size,
       trafficText: `↑ ${formatBytes(totalUp)} / ↓ ${formatBytes(totalDown)}`,
       speedText: `↑ ${formatSpeed(speedUp)} / ↓ ${formatSpeed(speedDown)}`,
     };
@@ -128,20 +116,6 @@ const Index = () => {
         visible: statusCardsVisibility.currentOnline,
       },
       {
-        key: "regionOverview" as const,
-        title: t("region_overview"),
-        value: (
-          <Skeletonize as="span" loading={statsLoading} className="km-tabular-nums">
-            {statsLoading ? (
-              skeletonText(2)
-            ) : (
-              <AnimatedNumber value={summaryStats.regionCount} duration={MOTION_DURATION.slower} />
-            )}
-          </Skeletonize>
-        ),
-        visible: statusCardsVisibility.regionOverview,
-      },
-      {
         key: "trafficOverview" as const,
         title: t("traffic_overview"),
         value: (
@@ -163,11 +137,6 @@ const Index = () => {
       },
     ],
     [nodeList?.length, onlineSet.size, statsLoading, statusCardsVisibility, summaryStats, t],
-  );
-
-  const visibleStatusCards = useMemo(
-    () => statusCards.filter((card) => card.visible),
-    [statusCards],
   );
 
   const updateStatusCardVisibility = useCallback(
@@ -220,9 +189,20 @@ const Index = () => {
         首页区块之间统一 section：提示条各自带 mb（收起时随高度一起收走），后面的区块用 mt。
         左右边距由 _layout 的 main 提供，区块自身不再加 mx。
       */}
-      <Card className="km-page-index km-summary-card summary-card md:text-base text-sm relative">
-        {/* z-index：设置按钮必须浮在状态卡片之上，否则会被卡片内容拦截点击 */}
-        <div className="km-summary-card-settings absolute top-2 right-2 z-10">
+      <section
+        className="soft-info-strip"
+        aria-label={t("soft.infoSummary", "Status summary")}
+      >
+        <div className="soft-info-pills">
+          {statusCards.filter((card) => card.visible).map((card) => (
+            <div className={`soft-info-pill pill-${card.key}`} key={card.key}>
+              <span className="soft-info-dot" aria-hidden="true" />
+              <span className="soft-info-label">{card.title}</span>
+              <span className="soft-info-value">{card.value}</span>
+            </div>
+          ))}
+        </div>
+        <div className="soft-info-settings">
           <Popover.Root>
             <Popover.Trigger>
               <IconButton
@@ -255,33 +235,7 @@ const Index = () => {
             </Popover.Content>
           </Popover.Root>
         </div>
-
-        {/*
-          网格容器不开 layout（无可见背景，尺寸补间只会让子卡片被缩放矫正）；
-          relative 作为 popLayout 退场卡片的定位参照。
-        */}
-        {/* 显隐某张状态卡导致行数变化时，卡片外框高度弹簧过渡（只在动画期间裁切） */}
-        <AutoHeight threshold={4}>
-        <div
-          className="km-summary-card-grid relative z-0 grid gap-x-km-block gap-y-km-group"
-          style={{
-            gridTemplateColumns: `repeat(auto-fit, minmax(196px, 1fr))`,
-            gridAutoRows: "min-content",
-          }}
-        >
-          <AnimatePresence initial={false} mode="popLayout">
-            {visibleStatusCards.map((card, index) => (
-              <TopCard
-                key={card.key}
-                title={card.title}
-                value={card.value}
-                index={index}
-              />
-            ))}
-          </AnimatePresence>
-        </div>
-        </AutoHeight>
-      </Card>
+      </section>
       <SoftKpiRings
         nodes={nodeList ?? []}
         liveData={liveData}
@@ -402,63 +356,6 @@ const Callouts = React.memo(() => {
 });
 // #endregion Callouts
 export default Index;
-
-type TopCardProps = {
-  title: string;
-  value: React.ReactNode;
-  description?: string;
-  /** 用于错峰进场（Follow-through：先到的主卡，后到的副卡） */
-  index?: number;
-  /** React 19：memo 组件以 prop 接收 ref，AnimatePresence popLayout 靠它测量退场卡片 */
-  ref?: React.Ref<HTMLDivElement>;
-};
-
-const TopCard: React.FC<TopCardProps> = React.memo(
-  ({ title, value, description, index = 0, ref }) => {
-    const reduced = useKmReducedMotion();
-    // 错峰只取挂载时的序号；之后其它卡片显隐导致序号变化，不会改动已入场卡片的过渡
-    const [delay] = React.useState(() =>
-      reduced ? 0 : Math.min(index * 0.045, 0.18),
-    );
-    return (
-      <motion.div
-        ref={ref}
-        // content 层：显隐某张状态卡时，其余卡片只补间位置（文字不被拉伸）
-        layout="position"
-        className="km-top-card min-w-52 md:max-w-72 w-full"
-        // global.css 给 .km-top-card 配了 transform 的 CSS 过渡，会和 motion 每帧写入的
-        // transform 互相拖拽；这里只保留颜色/阴影过渡
-        style={{ transitionProperty: "color, background-color, border-color, box-shadow" }}
-        initial={reduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={
-          reduced
-            ? { opacity: 0, transition: CONTENT_MOTION.exitTransition }
-            : { opacity: 0, scale: 0.96, transition: CONTENT_MOTION.exitTransition }
-        }
-        transition={{
-          layout: MOTION_SPRING.layout,
-          y: { ...MOTION_SPRING.layout, delay },
-          opacity: {
-            duration: MOTION_DURATION.base,
-            ease: MOTION_EASE.out,
-            delay,
-          },
-        }}
-      >
-        <Flex direction="column" gap="1">
-          <label className="text-muted-foreground text-sm">{title}</label>
-          <label className="font-medium text-md">{value}</label>
-          {description && (
-            <Text size="2" color="gray">
-              {description}
-            </Text>
-          )}
-        </Flex>
-      </motion.div>
-    );
-  },
-);
 
 const CurrentTimeValue = React.memo(() => {
   const [currentTime, setCurrentTime] = React.useState(() =>

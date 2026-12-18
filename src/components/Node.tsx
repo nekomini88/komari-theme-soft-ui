@@ -5,7 +5,6 @@ import {
   Flex,
   Text,
   Badge,
-  Separator,
   IconButton,
 } from "@radix-ui/themes";
 import type { LiveData, Record } from "../types/LiveData";
@@ -143,10 +142,10 @@ const Node = React.memo(
       <Card
         style={{ width: "100%", height: "100%", margin: "0 auto" }}
         id={basic.uuid}
-        className={`km-node-card node-card hover:cursor-pointer hover:shadow-lg hover:bg-accent-2 ${online ? "" : "soft-node-offline"}`}
+        className={`km-node-card node-card hover:cursor-pointer ${online ? "" : "soft-node-offline"}`}
       >
-          <Flex direction="column" gap="2">
-          <Flex justify="between" align="center">
+          <Flex direction="column" gap="0" className="soft-node-inner">
+          <Flex justify="between" align="start" gap="2">
             <Flex justify="start" align="center" style={{ flex: 1, minWidth: 0 }} className="km-node-region">
               <Flag flag={basic.region} />
               <Link
@@ -169,7 +168,7 @@ const Node = React.memo(
                   });
                 }}
               >
-                <Flex direction="column" style={{ minWidth: 0 }}>
+                <Flex direction="column" style={{ minWidth: 0 }} className="soft-node-titlecol">
                   <Text
                     className="km-node-name"
                     weight="bold"
@@ -189,24 +188,13 @@ const Node = React.memo(
                   >
                     {basic.name}
                   </Text>
-                  <Text
-                    color="gray"
-                    hidden={!isMobile}
-                    style={{
-                      marginTop: "-3px",
-                      fontSize: "0.728rem",
-                    }}
-                    className="text-sm"
-                  >
-                    {sk(formatUptime(liveData.uptime, t), 8)}
-                  </Text>
                   <PriceTags
-                    hidden={isMobile}
+                    compact
                     price={basic.price}
                     billing_cycle={basic.billing_cycle}
                     expired_at={basic.expired_at}
                     currency={basic.currency}
-                    tags={basic.tags}
+                    tags={basic.tags || ""}
                     ip4={showIpTagsInCard ? basic.ipv4 : undefined}
                     ip6={showIpTagsInCard ? basic.ipv6 : undefined}
                   />
@@ -244,7 +232,7 @@ const Node = React.memo(
                     title={t("nodeCard.chart", "Chart")}
                     aria-label={t("nodeCard.chart", "Chart")}
                   >
-                    <TrendingUp size="14" />
+                    <TrendingUp size={14} />
                   </IconButton>
                 }
               />
@@ -269,42 +257,37 @@ const Node = React.memo(
             </Flex>
           </Flex>
 
-          <Separator size="4" />
-
-          <Flex direction="column" gap="2">
-            <Flex justify="between" hidden={isMobile}>
-              <Text size="2" color="gray">
-                OS
-              </Text>
-              <Flex align="center">
-                <img
-                  src={osImage}
-                  alt={basic.os}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-5 h-5 mr-2"
-                />
-                <Text size="2">
-                  {osName} / {basic.arch}
-                </Text>
-              </Flex>
-            </Flex>
-            {/*
-              Soft UI: three compact ring gauges replace the old bar cluster;
-              traffic quota still uses the thin inset bar below.
-            */}
-            <SoftNodeGauges
-              cpu={liveData.cpu.usage}
-              memory={memoryUsagePercent}
-              disk={diskUsagePercent}
-              loading={liveLoading}
-              memoryDetail={formatBytes(liveData.ram.used)}
-              diskDetail={formatBytes(liveData.disk.used)}
+          <div className="soft-node-os-line">
+            <img
+              src={osImage}
+              alt={basic.os}
+              loading="lazy"
+              decoding="async"
+              className="soft-node-os-icon"
             />
-            {basic.traffic_limit > 0 ? (
-              <Flex justify="between" hidden={isMobile} direction="column" gap="1">
+            <span>{osName} / {basic.arch}</span>
+          </div>
+
+          <SoftNodeGauges
+            cpu={liveData.cpu.usage}
+            memory={memoryUsagePercent}
+            disk={diskUsagePercent}
+            loading={liveLoading}
+            memoryDetail={formatBytes(liveData.ram.used)}
+            diskDetail={formatBytes(liveData.disk.used)}
+          />
+
+          <div className="soft-node-data">
+            <div className="soft-node-data-row">
+              <span className="soft-node-data-label">{t("nodeCard.totalTraffic")}</span>
+              <span className="soft-node-data-value">
+                {sk(<>↑ {totalUpload} ↓ {totalDownload}</>, 14)}
+              </span>
+            </div>
+            {basic.traffic_limit > 0 && (
+              <div className="soft-node-data-quota">
                 <UsageBar
-                  label={t("nodeCard.totalTraffic")}
+                  label={`${(basic.traffic_limit_type ?? "sum").charAt(0).toUpperCase() + (basic.traffic_limit_type ?? "sum").slice(1)}(${formatBytes(basic.traffic_limit)})`}
                   value={computeTrafficQuotaPercent(
                     liveData.network.totalUp,
                     liveData.network.totalDown,
@@ -314,90 +297,21 @@ const Node = React.memo(
                   max={Infinity}
                   loading={liveLoading}
                 />
-                <Flex wrap="nowrap" justify="between">
-                  <Text size="1" className="md:block hidden" color="gray">
-                    {sk(<>↑ {totalUpload} ↓ {totalDownload}</>, 14)}
-                  </Text>
-                  <Text size="1" className="md:block hidden" color="gray">
-                    {basic.traffic_limit_type &&
-                      basic.traffic_limit_type.charAt(0).toUpperCase() +
-                        basic.traffic_limit_type.slice(1)}
-                    ({formatBytes(basic.traffic_limit)})
-                  </Text>
-                </Flex>
-              </Flex>
-            ) : (
-              <Flex justify="between" hidden={isMobile}>
-                <Text size="2" color="gray">
-                  {t("nodeCard.totalTraffic")}
-                </Text>
-                <Text size="2">
-                  {sk(<>↑ {totalUpload} ↓ {totalDownload}</>, 14)}
-                </Text>
-              </Flex>
+              </div>
             )}
-
-            <Flex justify="between" hidden={isMobile}>
-              <Text size="2" color="gray" className="flex items-center">
-                {t("nodeCard.networkSpeed")}
-              </Text>
-              <Text size="2">
+            <div className="soft-node-data-row">
+              <span className="soft-node-data-label">{t("nodeCard.networkSpeed")}</span>
+              <span className="soft-node-data-value">
                 {sk(<>↑ {uploadSpeed}/s ↓ {downloadSpeed}/s</>, 14)}
-              </Text>
-            </Flex>
-
-            <Flex justify="between" gap="2" hidden={!isMobile}>
-              <Text size="2">{t("nodeCard.networkSpeed")}</Text>
-              <Text size="2">
-                {sk(<>↑ {uploadSpeed}/s ↓ {downloadSpeed}/s</>, 14)}
-              </Text>
-            </Flex>
-            <Flex justify="between" gap="2" hidden={!isMobile}>
-              <Text size="2">{t("nodeCard.totalTraffic")}</Text>
-              <Flex direction="column">
-                <Text size="2">
-                  {sk(<>↑ {totalUpload} ↓ {totalDownload}</>, 14)}
-                </Text>
-              </Flex>
-            </Flex>
-            {basic.traffic_limit > 0 && isMobile && (
-              <UsageBar
-                label={`${basic.traffic_limit_type && basic.traffic_limit_type.charAt(0).toUpperCase() + basic.traffic_limit_type.slice(1)}(${formatBytes(basic.traffic_limit)})`}
-                max={Infinity}
-                value={computeTrafficQuotaPercent(
-                  liveData.network.totalUp,
-                  liveData.network.totalDown,
-                  basic.traffic_limit,
-                  basic.traffic_limit_type ?? "sum",
-                )}
-                loading={liveLoading}
-              />
-            )}
-            <Flex justify="between" hidden={isMobile}>
-              <Text size="2" color="gray">
-                {t("nodeCard.uptime")}
-              </Text>
-              {liveLoading ? (
-                <Text size="2">{sk(null, 10)}</Text>
-              ) : online ? (
-                <Text size="2">{formatUptime(liveData.uptime, t)}</Text>
-              ) : (
-                <Text size="2" color="gray">
-                  -
-                </Text>
-              )}
-            </Flex>
-          </Flex>
-            <PriceTags
-              hidden={!isMobile}
-              price={basic.price}
-              billing_cycle={basic.billing_cycle}
-              expired_at={basic.expired_at}
-              currency={basic.currency}
-              tags={basic.tags || ""}
-              ip4={showIpTagsInCard ? basic.ipv4 : undefined}
-              ip6={showIpTagsInCard ? basic.ipv6 : undefined}
-            />
+              </span>
+            </div>
+            <div className="soft-node-data-row">
+              <span className="soft-node-data-label">{t("nodeCard.uptime")}</span>
+              <span className="soft-node-data-value">
+                {liveLoading ? sk(null, 10) : online ? formatUptime(liveData.uptime, t) : "-"}
+              </span>
+            </div>
+          </div>
           </Flex>
       </Card>
       </motion.div>

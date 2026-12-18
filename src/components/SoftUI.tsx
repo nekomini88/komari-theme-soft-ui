@@ -39,7 +39,7 @@ export function RingGauge({
   hideLabel = false,
 }: RingGaugeProps) {
   const gid = useId().replace(/:/g, "");
-  const stroke = size >= 110 ? 10 : 7.5;
+  const stroke = size >= 120 ? 13 : size >= 96 ? 11.5 : 9.5;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const safeValue = Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0;
@@ -50,7 +50,7 @@ export function RingGauge({
 
   return (
     <div
-      className={`soft-ring soft-ring-${tone} ${size >= 110 ? "soft-ring-lg" : "soft-ring-sm"}`}
+      className={`soft-ring soft-ring-${tone} ${size >= 100 ? "soft-ring-lg" : "soft-ring-sm"}`}
       role="img"
       aria-label={ariaLabel}
       style={{ maxWidth: "100%" }}
@@ -188,7 +188,7 @@ export function SoftKpiRings({
             display={card.display}
             sublabel={card.sub}
             tone={card.tone}
-            size={124}
+            size={104}
             loading={pending}
             hideLabel
           />
@@ -220,20 +220,20 @@ export function SoftNodeGauges({
   return (
     <div className="soft-node-gauges">
       <div className="soft-node-gauge">
-        <RingGauge value={cpu} label={t("admin.nodeDetail.cpu")} tone="orange" size={76} loading={loading} />
+        <RingGauge value={cpu} label={t("admin.nodeDetail.cpu")} tone="orange" size={84} loading={loading} />
         <span className="soft-node-gauge-bar bar-orange" aria-hidden="true">
           <span style={{ width: `${loading ? 0 : clampPct(cpu)}%` }} />
         </span>
       </div>
       <div className="soft-node-gauge">
-        <RingGauge value={memory} label={t("nodeCard.ram")} tone="green" size={76} loading={loading} />
+        <RingGauge value={memory} label={t("nodeCard.ram")} tone="green" size={84} loading={loading} />
         <span className="soft-node-gauge-bar bar-green" aria-hidden="true">
           <span style={{ width: `${loading ? 0 : clampPct(memory)}%` }} />
         </span>
         {!loading && memoryDetail && <span className="soft-node-gauge-sub">{memoryDetail}</span>}
       </div>
       <div className="soft-node-gauge">
-        <RingGauge value={disk} label={t("nodeCard.disk")} tone="purple" size={76} loading={loading} />
+        <RingGauge value={disk} label={t("nodeCard.disk")} tone="purple" size={84} loading={loading} />
         <span className="soft-node-gauge-bar bar-purple" aria-hidden="true">
           <span style={{ width: `${loading ? 0 : clampPct(disk)}%` }} />
         </span>

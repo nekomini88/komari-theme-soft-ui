@@ -4,8 +4,8 @@
  *
  * Soft UI cards use gradients, so computed backgroundColor alone would read the
  * page canvas. We combine semi-transparent layers over a conservative base:
- *   light: #F3EFE7 (page canvas)  -> dark text contrast is worst-case
- *   dark:  #352920 (lighter card) -> light text contrast is worst-case
+ *   light: #EFE7DA (page canvas)  -> dark text contrast is worst-case
+ *   dark:  #34271E (lighter card) -> light text contrast is worst-case
  * Colors are resolved through a canvas to support oklch()/lab() tokens.
  * Reports both failing nodes and the lowest passing ratios for auditability.
  */
@@ -64,7 +64,7 @@
       n = n.parentElement;
     }
     const isDark = document.documentElement.classList.contains("dark");
-    let bg = isDark ? [53, 41, 32, 1] : [243, 239, 231, 1];
+    let bg = isDark ? [52, 39, 30, 1] : [239, 231, 218, 1];
     for (let i = chain.length - 1; i >= 0; i--) {
       if (chain[i] === document.documentElement) continue;
       const c = toRGB(getComputedStyle(chain[i]).backgroundColor);

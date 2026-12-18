@@ -10,6 +10,7 @@ const PriceTags = React.memo(({
   tags = "",
   ip4 = "",
   ip6 = "",
+  compact = false,
   ...props
 }: {
   expired_at?: string | number;
@@ -19,6 +20,7 @@ const PriceTags = React.memo(({
   tags?: string;
   ip4?: any;
   ip6?: any;
+  compact?: boolean;
 } & React.ComponentProps<typeof Flex>) => {
   const [t] = useTranslation();
 
@@ -44,6 +46,48 @@ const PriceTags = React.memo(({
     </>
   );
 
+  const billingLabel = (() => {
+    if (billing_cycle >= 27 && billing_cycle <= 32) return t("common.monthly");
+    if (billing_cycle >= 87 && billing_cycle <= 95) return t("common.quarterly");
+    if (billing_cycle >= 175 && billing_cycle <= 185) return t("common.semi_annual");
+    if (billing_cycle >= 360 && billing_cycle <= 370) return t("common.annual");
+    if (billing_cycle >= 720 && billing_cycle <= 750) return t("common.biennial");
+    if (billing_cycle >= 1080 && billing_cycle <= 1150) return t("common.triennial");
+    if (billing_cycle >= 1800 && billing_cycle <= 1850) return t("common.quinquennial");
+    if (billing_cycle == -1) return t("common.once");
+    return `${billing_cycle} ${t("nodeCard.time_day")}`;
+  })();
+  const priceLabel = price == -1 ? t("common.free") : `${currency}${price}/${billingLabel}`;
+
+  const expiredDate = new Date(expired_at);
+  const diffDays = Math.ceil(
+    (expiredDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24),
+  );
+  const expiryColor =
+    diffDays <= 0 || diffDays <= 7 ? "red" : diffDays <= 15 ? "orange" : "green";
+  const expiryLabel =
+    diffDays <= 0
+      ? t("common.expired")
+      : diffDays > 36500
+        ? t("common.long_term")
+        : t("common.expired_in", { days: diffDays });
+
+  if (compact) {
+    return (
+      <Flex gap="1" {...props} wrap="wrap" className="km-price-tags km-price-tags-compact">
+        {ipTags}
+        {price != 0 && (
+          <span className="soft-node-meta" title={`${priceLabel} · ${expiryLabel}`}>
+            <span>{priceLabel}</span>
+            <span className="soft-node-meta-sep">·</span>
+            <span>{expiryLabel}</span>
+          </span>
+        )}
+        <CustomTags tags={tags} />
+      </Flex>
+    );
+  }
+
   if (price == 0) {
     return (
       <Flex gap="1" {...props} wrap="wrap" className="km-price-tags">
@@ -57,69 +101,10 @@ const PriceTags = React.memo(({
     <Flex gap="1" {...props} wrap="wrap" className="km-price-tags">
       {ipTags}
       <Badge color="iris" size="1" variant="soft" className="text-sm">
-        <label className="text-xs">
-          {price == -1 ? t("common.free") : `${currency}${price}`}/
-          {(() => {
-            if (billing_cycle >= 27 && billing_cycle <= 32) {
-              return t("common.monthly");
-            } else if (billing_cycle >= 87 && billing_cycle <= 95) {
-              return t("common.quarterly");
-            } else if (billing_cycle >= 175 && billing_cycle <= 185) {
-              return t("common.semi_annual");
-            } else if (billing_cycle >= 360 && billing_cycle <= 370) {
-              return t("common.annual");
-            } else if (billing_cycle >= 720 && billing_cycle <= 750) {
-              return t("common.biennial");
-            } else if (billing_cycle >= 1080 && billing_cycle <= 1150) {
-              return t("common.triennial");
-            } else if (billing_cycle >= 1800 && billing_cycle <= 1850) {
-              return t("common.quinquennial");
-            } else if (billing_cycle == -1) {
-              return t("common.once");
-            } else {
-              return `${billing_cycle} ${t("nodeCard.time_day")}`;
-            }
-          })()}
-        </label>
+        <label className="text-xs">{priceLabel}</label>
       </Badge>
-      <Badge
-        color={(() => {
-          const expiredDate = new Date(expired_at);
-          const now = new Date();
-          const diffTime = expiredDate.getTime() - now.getTime();
-          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-          if (diffDays <= 0 || diffDays <= 7) {
-            return "red";
-          } else if (diffDays <= 15) {
-            return "orange";
-          } else {
-            return "green";
-          }
-        })()}
-        size="1"
-        variant="soft"
-        className="text-sm"
-      >
-        <label className="text-xs">
-          {(() => {
-            const expiredDate = new Date(expired_at);
-            const now = new Date();
-            const diffTime = expiredDate.getTime() - now.getTime();
-            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-            if (diffDays <= 0) {
-              return t("common.expired");
-            } else if (diffDays > 36500) {
-              // 100 years approximately
-              return t("common.long_term");
-            } else {
-              return t("common.expired_in", {
-                days: diffDays,
-              });
-            }
-          })()}
-        </label>
+      <Badge color={expiryColor} size="1" variant="soft" className="text-sm">
+        <label className="text-xs">{expiryLabel}</label>
       </Badge>
       <CustomTags tags={tags} />
     </Flex>

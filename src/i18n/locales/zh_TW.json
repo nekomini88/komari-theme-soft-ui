@@ -1953,6 +1953,7 @@
   "warn_websocket": "RPC2 請求失敗，請檢查網路連線或伺服器狀態！",
   "soft": {
     "resourceOverview": "資源概覽",
-    "nodeResourceUsage": "節點資源使用"
+    "nodeResourceUsage": "節點資源使用",
+    "infoSummary": "狀態摘要"
   }
 }

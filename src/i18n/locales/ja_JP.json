@@ -1953,6 +1953,7 @@
   "warn_websocket": "RPC2 リクエストに失敗しました。ネットワーク接続またはサーバーの状態を確認してください！",
   "soft": {
     "resourceOverview": "リソース概要",
-    "nodeResourceUsage": "ノードリソース使用状況"
+    "nodeResourceUsage": "ノードリソース使用状況",
+    "infoSummary": "ステータス概要"
   }
 }

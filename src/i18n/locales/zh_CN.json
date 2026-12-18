@@ -1953,6 +1953,7 @@
   "warn_websocket": "RPC2 请求失败，请检查网络连接或服务器状态！",
   "soft": {
     "resourceOverview": "资源概览",
-    "nodeResourceUsage": "节点资源使用"
+    "nodeResourceUsage": "节点资源使用",
+    "infoSummary": "状态摘要"
   }
 }

@@ -1953,6 +1953,7 @@
   "warn_websocket": "Permintaan RPC2 gagal, periksa koneksi jaringan atau status server!",
   "soft": {
     "resourceOverview": "Ringkasan sumber daya",
-    "nodeResourceUsage": "Penggunaan sumber daya node"
+    "nodeResourceUsage": "Penggunaan sumber daya node",
+    "infoSummary": "Ringkasan status"
   }
 }
